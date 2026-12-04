@@ -11,3 +11,15 @@ Colours: As-Is grey = current work, red = pain point. To-Be grey = unchanged, bl
 
 Spec fixes vs the slides: mid-flow waits are intermediate catch events (double ring) joined by sequence flow; system tasks use the service/send marker; Database is a data store with directed data associations; gateway flows labelled.
 Content added vs the slides: P4 To-Be owner call for customers without LINE; P5 To-Be cash or transfer; P6 To-Be note for phone enquiries; P1/P5 note for printed short receipt with QR.
+
+## Exceptions per process (v3.1)
+
+| Process | As-Is | To-Be |
+|---|---|---|
+| P1 | — | ลูกค้าขอแก้ไขบิล (วนกลับให้เจ้าของร้านแก้) · ลูกค้าไม่ใช้ LINE (ยืนยันที่เคาน์เตอร์ พิมพ์ใบรับสั้น) |
+| P2 | — | สแกนป้ายไม่ได้ → ขอพิมพ์ป้ายใหม่ (F09) |
+| P3 | ผ้ายังไม่แห้ง → รอรอบถัดไป | เหมือนกัน |
+| P4 | ติดต่อลูกค้าไม่ได้ → โทรใหม่รอบหน้า | ลูกค้าไม่ใช้ LINE · ลูกค้ายังไม่ตอบ → รอบโทรตอนเย็น |
+| P5 | ใบรับของหาย → ตรวจตัวตน/ใบแจ้งความ (เงื่อนไขข้อ 2) | walk-in ค้นด้วยเบอร์ · เกิน 30 วันและต้องซักใหม่ (เงื่อนไขข้อ 1) |
+| P6 | — | ลูกค้าไม่ใช้ LINE โทรมา → ผู้ช่วยค้นในระบบ |
+| P7 | ยอดไม่ตรงกับที่ช่างแจ้ง → คุยตกลง | มีรายการผิด → เพิ่มรายการแก้พร้อมเหตุผล (F18) |
