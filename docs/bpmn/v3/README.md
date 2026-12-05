@@ -2,7 +2,7 @@
 
 Matches the proposal deck v3 (slides 5–22), with the OMG BPMN 2.0.2 fixes applied.
 
-- `presentation/` — short version for slides: happy path only, 4–7 boxes per flow, pain-point reasons kept, exceptions shown as one note.
+- `presentation/` — first v3: same boxes as slides v3 with the spec fixes, no exceptions, no pain reasons. Source: `presentation/generate_presentation.py`.
 - `detailed/` — full version: split tasks, exceptions, data objects and Database.
 - In each folder: `P*-as-is.bpmn`, `P*-to-be.bpmn` — BPMN 2.0 XML. Open at https://demo.bpmn.io (drag the file in) or Camunda Modeler. Colours are kept (bioc + OMG color).
 - `viewer.html` — offline viewer (bpmn-js inline). `viewer.html?d=presentation/P4-to-be` opens one diagram; `&print` hides the toolbar.
