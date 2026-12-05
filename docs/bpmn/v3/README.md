@@ -2,9 +2,12 @@
 
 Matches the proposal deck v3 (slides 5–22), with the OMG BPMN 2.0.2 fixes applied.
 
-- `P*-as-is.bpmn`, `P*-to-be.bpmn` — BPMN 2.0 XML. Open at https://demo.bpmn.io (drag the file in) or Camunda Modeler. Colours are kept (bioc + OMG color).
-- `viewer.html` — offline viewer (bpmn-js inline). `viewer.html?d=P4-to-be` opens one diagram; `&print` hides the toolbar.
-- `png/` — renders at 2×.
+- `presentation/` — short version for slides: happy path only, 4–7 boxes per flow, pain-point reasons kept, exceptions shown as one note.
+- `detailed/` — full version: split tasks, exceptions, data objects and Database.
+- In each folder: `P*-as-is.bpmn`, `P*-to-be.bpmn` — BPMN 2.0 XML. Open at https://demo.bpmn.io (drag the file in) or Camunda Modeler. Colours are kept (bioc + OMG color).
+- `viewer.html` — offline viewer (bpmn-js inline). `viewer.html?d=presentation/P4-to-be` opens one diagram; `&print` hides the toolbar.
+- `presentation/png/`, `detailed/png/` — renders at 2×.
+- `build_viewer.py` — rebuild viewer.html after `npm i bpmn-js@17`.
 - `generate.py` — source of truth. Edit the model there, then `python3 generate.py`.
 
 Colours: As-Is grey = current work, red = pain point. To-Be grey = unchanged, blue = improved, yellow = new, green = system does it.
