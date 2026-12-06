@@ -39,8 +39,9 @@ body.print header,body.print .leg{{display:none}} body.print #c{{height:100vh}}
 <script>
 const X={json.dumps(data, ensure_ascii=False)};
 const N={json.dumps(names, ensure_ascii=False)};
-const LEG={{'as-is':[['#C8D0DA','งานปัจจุบัน'],['#FF4D4D','Pain point (มีเหตุผลในกล่อง)']],
- 'to-be':[['#C8D0DA','เหมือนเดิม'],['#5CE1E6','ปรับปรุง'],['#FFD84D','ใหม่'],['#C1FF72','ระบบทำ']]}};
+const LEG={{'as-is':[['#C8D0DA','งานปัจจุบัน'],['#FF4D4D','Pain point']],
+ 'to-be':[['#C8D0DA','เหมือนเดิม'],['#5CE1E6','ปรับปรุง'],['#FFD84D','ใหม่'],['#C1FF72','ระบบทำ']],
+ 'to-be-presentation':[['#FFFFFF','เหมือนเดิม'],['#5CE1E6','ปรับปรุงจากเดิม'],['#A6E36E','ใหม่']]}};
 const q=new URLSearchParams(location.search);
 if(q.has('print'))document.body.classList.add('print');
 let cur=q.get('d')||'presentation/P1-as-is';
@@ -53,7 +54,7 @@ function render(){{
  document.getElementById('lvl').innerHTML=btn(lvl=='presentation','นำเสนอ (สั้น)',`presentation/${{p}}-${{ver}}`)+btn(lvl=='detailed','ละเอียด',`detailed/${{p}}-${{ver}}`);
  document.getElementById('ver').innerHTML=btn(ver=='as-is','As-Is',`${{lvl}}/${{p}}-as-is`)+btn(ver=='to-be','To-Be',`${{lvl}}/${{p}}-to-be`);
  document.getElementById('tabs').innerHTML=Object.keys(N).map(k=>btn(k==p,k,`${{lvl}}/${{k}}-${{ver}}`)).join('');
- document.getElementById('leg').innerHTML='<b>'+N[p]+' · '+(ver=='as-is'?'As-Is':'To-Be')+' · '+(lvl=='presentation'?'ฉบับนำเสนอ':'ฉบับละเอียด')+'</b>'+LEG[ver].map(([c,t])=>`<span><i class="sw" style="background:${{c}}"></i>${{t}}</span>`).join('')+'<span>· มือ = งานมือ · คน = ทำบนระบบ · เฟือง = ระบบทำ · ซองทึบ = ระบบส่งข้อความ</span>';
+ document.getElementById('leg').innerHTML='<b>'+N[p]+' · '+(ver=='as-is'?'As-Is':'To-Be')+' · '+(lvl=='presentation'?'ฉบับนำเสนอ':'ฉบับละเอียด')+'</b>'+(LEG[ver+'-'+lvl]||LEG[ver]).map(([c,t])=>`<span><i class="sw" style="background:${{c}}"></i>${{t}}</span>`).join('')+'<span>· มือ = งานมือ · คน = ทำบนระบบ · เฟือง = ระบบทำ · ซองทึบ = ระบบส่งข้อความ</span>';
 }}
 document.getElementById('dl').onclick=()=>{{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([X[cur]],{{type:'application/xml'}}));a.download=cur.replace('/','-')+'.bpmn';a.click();}};
 window.addEventListener('resize',()=>v.get('canvas').zoom('fit-viewport','auto'));
