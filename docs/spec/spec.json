@@ -1,5 +1,5 @@
 {
- "exported": "2026-11-26",
+ "exported": "2026-12-06",
  "decisions": [
   [
    "วันนัดรับ",
@@ -43,7 +43,7 @@
   ],
   [
    "ยืนยันบิล",
-   "ข้อเสนอ: ลูกค้ายืนยันบิลใน LINE ก่อนออกเลขบิล · มีทางยืนยันที่เคาน์เตอร์สำรอง"
+   "ตัดสินใจแล้ว (6 ธ.ค. 2026): ลูกค้ายืนยันบนจอหน้าร้านเท่านั้น · เจ้าของร้านเปิดโหมดลูกค้า ลูกค้าดูรายการ ราคา วันนัด และเงื่อนไข แล้วกดยืนยันบนจอ · ไม่ใช้ QR และไม่ต้องใช้โทรศัพท์ลูกค้า · ออกเลขบิลหลังยืนยัน"
   ],
   [
    "มารับผ้า",
@@ -375,22 +375,23 @@
   },
   {
    "id": "F08",
-   "name": "ลูกค้ายืนยันบิล",
-   "app": "Front Office + Customer App",
+   "name": "ลูกค้ายืนยันบิลบนจอหน้าร้าน",
+   "app": "Front Office",
    "status": "design",
-   "why": "แทนใบรับของกระดาษ · หลักฐานว่าลูกค้าเห็นและตกลงกับรายการ ยอด และวันนัด",
+   "why": "แทนใบรับของกระดาษ · หลักฐานว่าลูกค้าเห็นและตกลงกับรายการ ยอด วันนัด และเงื่อนไขร้าน · ยืนยันบนจอหน้าร้านเท่านั้น ไม่ใช้ QR และไม่ต้องใช้โทรศัพท์ลูกค้า",
    "flow": [
-    "ระบบแสดง QR บนจอเจ้าของร้าน (โทเคนเซ็นแล้ว อายุสั้น)",
-    "ลูกค้าสแกน หน้าบิลเปิดใน LINE (ลูกค้าใหม่ลงทะเบียนในขั้นนี้)",
-    "ลูกค้าตรวจ แล้วกด ยืนยัน หรือ ขอแก้ไข",
-    "ยืนยัน: ระบบเก็บสำเนารายการที่ยืนยัน ออกเลขบิล ส่งใบรับของเข้า LINE",
-    "จอเจ้าของร้านเปลี่ยนเป็น ยืนยันแล้ว อัตโนมัติ",
-    "ขอแก้ไข: เจ้าของร้านแก้ แล้วลูกค้าตรวจใหม่",
-    "ไม่ใช้ LINE หรือไม่สะดวก: เจ้าของร้านกด ลูกค้ายืนยันที่เคาน์เตอร์"
+    "เจ้าของร้านตรวจบิลร่าง แล้วกด ให้ลูกค้าตรวจ",
+    "จอเปลี่ยนเป็นโหมดลูกค้า: ตัวอักษรใหญ่ แสดงรายการ ราคา ยอดรวม วันนัด และเงื่อนไขร้าน 4 ข้อ · ไม่มีเมนูอื่น",
+    "ลูกค้ากด ยืนยัน หรือบอกเจ้าของร้านว่าขอแก้ไข",
+    "ขอแก้ไข: เจ้าของร้านกดกลับไปแก้บิลร่าง แล้วให้ลูกค้าตรวจใหม่",
+    "ยืนยัน: ระบบเก็บสำเนาที่ยืนยัน ออกเลขบิลและรหัสชิ้น แล้วไปหน้าพิมพ์ป้าย",
+    "ส่งใบรับของ: ลูกค้าผูก LINE แล้ว → ส่งเข้า LINE · ยังไม่ผูก → พิมพ์ใบรับสั้นพร้อม QR ของบิล (ใช้ผูก LINE ภายหลังผ่าน F05)"
    ],
    "rules": [
     "ออกเลขบิลหลังยืนยัน เลขบิลจึงเรียงไม่มีช่องว่าง",
-    "เก็บสำเนาและค่า hash ของสิ่งที่ยืนยัน ใช้เป็นหลักฐาน",
+    "เก็บสำเนาและค่า hash ของสิ่งที่ยืนยัน รวมเวอร์ชันเงื่อนไขร้าน ใช้เป็นหลักฐาน",
+    "บันทึกเวลาและเจ้าของร้านที่เปิดโหมดลูกค้า",
+    "ออกจากโหมดลูกค้าได้ด้วยปุ่มของเจ้าของร้านเท่านั้น ลูกค้าแก้รายการเองไม่ได้",
     "ไม่ใช้ข้อความ push จึงไม่กินโควตา LINE"
    ],
    "tables": [
@@ -398,20 +399,15 @@
     "BillConfirmation"
    ],
    "actions": [
-    "getConfirmQrAction",
-    "getBillConfirmStatusAction",
-    "getDraftForCustomerAction",
-    "confirmBillByCustomerAction",
-    "requestBillChangeAction",
-    "confirmBillAtCounterAction"
+    "confirmBillAtCounterAction",
+    "returnDraftToEditAction"
    ],
    "pages": [
-    "/intake/[billId]/confirm",
-    "/confirm (LIFF)"
+    "/intake/[billId]/confirm"
    ],
    "open": [
-    "ข้อพิพาทเรื่องจำนวนผ้าหรือราคาเกิดบ่อยแค่ไหน",
-    "ให้เจ้าของร้านยืนยันแทนเมื่อลูกค้าออกไปแล้วได้ไหม"
+    "หันจอเดิมให้ลูกค้า หรือซื้อแท็บเล็ตแยกสำหรับลูกค้า",
+    "ข้อพิพาทเรื่องจำนวนผ้าหรือราคาเกิดบ่อยแค่ไหน"
    ]
   },
   {
@@ -1517,31 +1513,19 @@
      "method",
      "Enum",
      "",
-     "LINE · COUNTER · OWNER_ON_BEHALF"
-    ],
-    [
-     "lineUserId",
-     "String?",
-     "",
-     ""
+     "COUNTER (ยืนยันบนจอหน้าร้านเท่านั้น)"
     ],
     [
      "staffId",
-     "String?",
+     "String",
      "FK",
-     "เมื่อยืนยันที่เคาน์เตอร์"
-    ],
-    [
-     "reason",
-     "String?",
-     "",
-     "เมื่อยืนยันแทน"
+     "เจ้าของร้านที่เปิดโหมดลูกค้า"
     ],
     [
      "snapshot",
      "Json",
      "",
-     "รายการ ราคา วันนัด ณ ตอนยืนยัน"
+     "รายการ ราคา วันนัด เวอร์ชันเงื่อนไข ณ ตอนยืนยัน"
     ],
     [
      "snapshotHash",
@@ -1552,51 +1536,6 @@
     [
      "createdAt",
      "DateTime",
-     "",
-     ""
-    ]
-   ],
-   "cons": ""
-  },
-  {
-   "name": "BillChangeRequest",
-   "status": "new",
-   "group": "บิลและผ้า",
-   "purpose": "ลูกค้ากด ขอแก้ไข ตอนยืนยัน",
-   "cols": [
-    [
-     "id",
-     "String",
-     "PK",
-     "cuid"
-    ],
-    [
-     "billId",
-     "String",
-     "FK",
-     ""
-    ],
-    [
-     "lineUserId",
-     "String",
-     "",
-     ""
-    ],
-    [
-     "note",
-     "String",
-     "",
-     ""
-    ],
-    [
-     "createdAt",
-     "DateTime",
-     "",
-     ""
-    ],
-    [
-     "resolvedAt",
-     "DateTime?",
      "",
      ""
     ]
@@ -2697,7 +2636,7 @@
   ],
   [
    "ConfirmMethod",
-   "LINE · COUNTER · OWNER_ON_BEHALF"
+   "COUNTER"
   ],
   [
    "StaffRole",
@@ -2983,51 +2922,12 @@
   },
   {
    "module": "confirm",
-   "name": "getConfirmQrAction",
-   "guard": "owner",
-   "input": "{ billId }",
-   "output": "QR ที่มีโทเคนอายุสั้นของบิลร่าง",
-   "status": "design"
-  },
-  {
-   "module": "confirm",
-   "name": "getBillConfirmStatusAction",
-   "guard": "owner",
-   "input": "{ billId }",
-   "output": "สถานะ (หน้าเคาน์เตอร์ถามซ้ำทุก 2–3 วินาที)",
-   "status": "design"
-  },
-  {
-   "module": "confirm",
-   "name": "getDraftForCustomerAction",
-   "guard": "LINE idToken",
-   "input": "{ token, idToken }",
-   "output": "รายการ ราคา วันนัด (ไม่มีข้อมูลลูกค้าคนอื่น)",
-   "status": "design"
-  },
-  {
-   "module": "confirm",
-   "name": "confirmBillByCustomerAction",
-   "guard": "LINE idToken",
-   "input": "{ token, idToken }",
-   "output": "ออกเลขบิลและรหัสชิ้น · snapshot · ส่งใบรับของทาง LINE",
-   "status": "design"
-  },
-  {
-   "module": "confirm",
-   "name": "requestBillChangeAction",
-   "guard": "LINE idToken",
-   "input": "{ token, idToken, note }",
-   "output": "BillChangeRequest · แจ้งจอเคาน์เตอร์",
-   "status": "design"
-  },
-  {
-   "module": "confirm",
    "name": "confirmBillAtCounterAction",
    "guard": "owner",
-   "input": "{ billId, method: COUNTER | OWNER_ON_BEHALF, reason? }",
-   "output": "เหมือนยืนยันทาง LINE แต่บันทึกวิธีและเหตุผล",
-   "status": "design"
+   "input": "{ billId }",
+   "output": "ลูกค้ากดยืนยันบนจอ · ออกเลขบิลและรหัสชิ้น · snapshot · ใบรับของทาง LINE หรือพิมพ์ใบรับสั้น",
+   "status": "design",
+   "auth": "owner"
   },
   {
    "module": "bill",
@@ -3372,6 +3272,15 @@
    "input": "—",
    "output": "ตัวเลขวันนี้และรายการที่ต้องทำ",
    "status": "design"
+  },
+  {
+   "module": "confirm",
+   "name": "returnDraftToEditAction",
+   "guard": "owner",
+   "input": "{ billId }",
+   "output": "ลูกค้าขอแก้ · ออกจากโหมดลูกค้ากลับไปแก้บิลร่าง",
+   "status": "design",
+   "auth": "owner"
   }
  ],
  "routes": [
@@ -3473,8 +3382,8 @@
    "features": [
     "F08"
    ],
-   "purpose": "รอลูกค้ายืนยัน",
-   "contents": "QR ใหญ่ · สถานะสด · ยืนยันที่เคาน์เตอร์ · ยืนยันแทนพร้อมเหตุผล · คำขอแก้ไขจากลูกค้า"
+   "purpose": "โหมดลูกค้า",
+   "contents": "ตัวอักษรใหญ่ · รายการ ราคา ยอด วันนัด เงื่อนไข 4 ข้อ · ปุ่ม ยืนยัน · ปุ่มเจ้าของร้าน กลับไปแก้"
   },
   {
    "app": "Front Office",
@@ -3730,16 +3639,6 @@
   },
   {
    "app": "Customer App",
-   "path": "/confirm",
-   "status": "design",
-   "features": [
-    "F08"
-   ],
-   "purpose": "ยืนยันบิล",
-   "contents": "รายการ ราคา วันนัด · ยืนยัน · ขอแก้ไข"
-  },
-  {
-   "app": "Customer App",
    "path": "/status",
    "status": "design",
    "features": [
@@ -3863,13 +3762,6 @@
    "confirmed": false
   },
   {
-   "key": "confirm.tokenTtlMinutes",
-   "type": "int",
-   "proposedDefault": "15",
-   "note": "อายุ QR ยืนยันบิล · ค่าที่เสนอ",
-   "confirmed": false
-  },
-  {
    "key": "issue.types",
    "type": "string[]",
    "proposedDefault": "[]",
@@ -3954,9 +3846,9 @@
    ],
    [
     "ยืนยันบิล",
-    "แทนได้ + เหตุผล",
+    "เปิดโหมดลูกค้า",
     "—",
-    "✓ ของตัวเอง"
+    "✓ กดบนจอหน้าร้าน"
    ],
    [
     "สแกนเปลี่ยนสถานะ",
