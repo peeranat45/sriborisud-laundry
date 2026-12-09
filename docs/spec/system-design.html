@@ -160,16 +160,16 @@ footer{margin-top:40px;color:var(--mut);font-size:12.5px}
   SV-&gt;&gt;DB: StatusEvent DRYING + slotId + staffId + deviceId
   SV--&gt;&gt;BO: ✓ บันทึกแล้ว</pre></div><p class="note">ข้ามขั้นได้ เช่น ผ้าที่ไม่ต้องตาก · ระบบเตือนและบังคับให้ใส่เหตุผล · ลำดับขั้นจริงของแต่ละประเภทผ้ายังต้องยืนยันกับร้าน</p></section><section id="perm" class="tab"><h1>สิทธิ์และความปลอดภัย</h1><table class="t"><thead><tr><th>ทำอะไร</th><th>เจ้าของร้าน</th><th>พนักงาน</th><th>ลูกค้า</th></tr></thead><tbody><tr><th>ดูรายชื่อและเบอร์ลูกค้า</th><td><span class="ok">✓</span></td><td>—</td><td>ของตัวเอง</td></tr><tr><th>รับผ้าเข้า / แก้บิลร่าง</th><td><span class="ok">✓</span></td><td>—</td><td>—</td></tr><tr><th>ยืนยันบิล</th><td>แทนได้ + เหตุผล</td><td>—</td><td><span class="ok">✓</span> ของตัวเอง</td></tr><tr><th>สแกนเปลี่ยนสถานะ</th><td><span class="ok">✓</span> (ถ้าผูกเครื่อง)</td><td><span class="ok">✓</span></td><td>—</td></tr><tr><th>ย้อนการสแกน</th><td><span class="ok">✓</span></td><td><span class="ok">✓</span> ของตัวเอง ภายในเวลา</td><td>—</td></tr><tr><th>แจ้งปัญหาคุณภาพ</th><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td>—</td></tr><tr><th>ปิดเรื่องปัญหา</th><td><span class="ok">✓</span></td><td>—</td><td>—</td></tr><tr><th>ส่งมอบและรับเงิน</th><td><span class="ok">✓</span></td><td>—</td><td>—</td></tr><tr><th>แก้ราคาและประเภทผ้า</th><td><span class="ok">✓</span> + reauth</td><td>—</td><td>—</td></tr><tr><th>จัดการพนักงานและเครื่อง</th><td><span class="ok">✓</span> + reauth</td><td>—</td><td>—</td></tr><tr><th>ดูยอดงาน</th><td>ทุกคน</td><td>ของตัวเอง</td><td>—</td></tr><tr><th>ปิดงวดค่าแรง</th><td><span class="ok">✓</span> + reauth</td><td>—</td><td>—</td></tr><tr><th>ตั้งค่าร้าน</th><td><span class="ok">✓</span></td><td>—</td><td>—</td></tr><tr><th>ดูสถานะบิล</th><td><span class="ok">✓</span></td><td>คิวงาน ไม่มีชื่อลูกค้า</td><td>ของตัวเอง</td></tr></tbody></table><h2>หลักที่ใช้</h2><ul><li>ตรวจสิทธิ์ใน Server Action ทุกตัว ไม่ใช่แค่ซ่อนปุ่มบนหน้าจอ</li><li>รหัสผ่าน PIN OTP และโทเคนเครื่อง เก็บแบบเข้ารหัสทางเดียวเท่านั้น</li><li>cookie session เป็น httpOnly · secure · sameSite=lax</li><li>ลูกค้ายืนยันตัวตนด้วย ID token ที่ LINE ตรวจแล้ว ไม่รับ userId จากมือถือ</li><li>QR บิลและใบรับของเซ็นด้วย HMAC กันการเดาเลขบิล</li><li>จำกัดจำนวนครั้ง: เข้าระบบ PIN OTP ผูก LINE · นับใน Postgres</li><li>ประวัติการสแกนเพิ่มอย่างเดียว แก้ด้วยรายการใหม่ที่อ้างรายการเดิม</li><li>การแก้ข้อมูลสำคัญบันทึกใน AuditLog</li></ul><h2>ตัวแปรสภาพแวดล้อม</h2><table class="t"><tbody><tr><th><code>DATABASE_URL / DIRECT_URL</code></th><td>Supabase pooler / direct</td><td>มีแล้ว</td></tr><tr><th><code>NEXT_PUBLIC_LIFF_ID</code></th><td>LIFF app</td><td>มีแล้ว</td></tr><tr><th><code>LINE_LOGIN_CHANNEL_ID</code></th><td>ตรวจ ID token</td><td>มีแล้ว</td></tr><tr><th><code>LINE_CHANNEL_ACCESS_TOKEN / SECRET</code></th><td>ส่งข้อความ + ตรวจ webhook</td><td>มีแล้ว ยังไม่ใช้</td></tr><tr><th><code>BILL_TOKEN_SECRET</code></th><td>เซ็น QR บิล</td><td>มีแล้ว</td></tr><tr><th><code>SESSION_SECRET</code></th><td>เซ็น session cookie</td><td>ต้องเพิ่ม</td></tr><tr><th><code>CRON_SECRET</code></th><td>ป้องกัน /api/cron</td><td>ต้องเพิ่ม</td></tr><tr><th><code>SMS_PROVIDER_KEY</code></th><td>ส่ง OTP</td><td>ต้องเพิ่ม · รอเลือกผู้ให้บริการ</td></tr></tbody></table></section><section id="settings" class="tab"><h1>ค่าตั้งค่า</h1><p class="lead">เก็บในตาราง Setting · เจ้าของร้านแก้ได้จากหน้า /settings · <b>ทุกค่าในตารางนี้ยังไม่ได้ยืนยันกับร้าน</b></p><table class="t"><thead><tr><th>Key</th><th>ชนิด</th><th>ค่าที่เสนอ</th><th>หมายเหตุ</th></tr></thead><tbody><tr><td><code>dueDate.defaultDays</code></td><td><code>int</code></td><td>2</td><td>ค่าเดิมในโค้ด (TURNAROUND_DAYS) ยังไม่ได้ยืนยันกับร้าน</td></tr><tr><td><code>dueDate.closedWeekdays</code></td><td><code>int[]</code></td><td>[]</td><td>วันหยุดประจำสัปดาห์ · รอร้านบอก</td></tr><tr><td><code>dueDate.dailyCapacityUnits</code></td><td><code>int?</code></td><td>null</td><td>กำลังต่อวันเทียบเสื้อเชิ้ต (ระดับ 2) · null = ใช้แค่ระดับ 1 · รอร้านบอก</td></tr><tr><td><code>dueDate.searchLimitDays</code></td><td><code>int</code></td><td>30</td><td>ไล่หาวันว่างได้ไกลสุดกี่วันทำการ · ค่าที่เสนอ</td></tr><tr><td><code>reminder.sendHour</code></td><td><code>int</code></td><td>10</td><td>ชั่วโมงที่ส่งเตือน · ค่าที่เสนอ</td></tr><tr><td><code>reminder.firstAfterDays</code></td><td><code>int</code></td><td>3</td><td>เตือนครั้งแรกหลังวันนัดกี่วัน · ค่าที่เสนอ</td></tr><tr><td><code>reminder.repeatEveryDays</code></td><td><code>int</code></td><td>7</td><td>เตือนซ้ำทุกกี่วัน · ค่าที่เสนอ</td></tr><tr><td><code>reminder.maxCount</code></td><td><code>int</code></td><td>3</td><td>เตือนครบแล้วเข้ารายการโทร · ค่าที่เสนอ</td></tr><tr><td><code>scan.idleLockMinutes</code></td><td><code>int</code></td><td>10</td><td>ไม่ได้ใช้กี่นาทีล็อกเครื่อง · ค่าที่เสนอ</td></tr><tr><td><code>scan.undoWindowMinutes</code></td><td><code>int</code></td><td>10</td><td>ย้อนการสแกนได้ภายในกี่นาที · ค่าที่เสนอ</td></tr><tr><td><code>otp.ttlMinutes</code></td><td><code>int</code></td><td>5</td><td>ค่าที่เสนอ</td></tr><tr><td><code>otp.maxAttempts</code></td><td><code>int</code></td><td>5</td><td>ค่าที่เสนอ</td></tr><tr><td><code>otp.maxSendPerHour</code></td><td><code>int</code></td><td>3</td><td>ต่อเบอร์ · ค่าที่เสนอ</td></tr><tr><td><code>confirm.tokenTtlMinutes</code></td><td><code>int</code></td><td>15</td><td>อายุ QR ยืนยันบิล · ค่าที่เสนอ</td></tr><tr><td><code>issue.types</code></td><td><code>string[]</code></td><td>[]</td><td>ประเภทปัญหา เช่น คราบไม่ออก กระดุมหลุด · รอร้านบอก</td></tr><tr><td><code>shop.promptpayId</code></td><td><code>string</code></td><td>—</td><td>เลข PromptPay ของร้าน · รอร้านให้</td></tr><tr><td><code>shop.closeHour</code></td><td><code>string</code></td><td>—</td><td>เวลาปิดร้าน (ใช้ข้ามวันถ้ารับผ้าหลังเวลานี้) · รอร้านบอก</td></tr><tr><td><code>pickup.slotMinutes</code></td><td><code>int</code></td><td>30</td><td>ความยาวช่วงเวลาที่ให้ลูกค้าเลือก · ตัดสินใจแล้ว ค่าเริ่มต้น 30 นาที ปรับได้</td></tr><tr><td><code>pickup.maxPerSlot</code></td><td><code>int</code></td><td>15</td><td>จำนวนบิลสูงสุดต่อช่วงเวลา (ร้านเล็ก ที่จอดรถน้อย) · ตัดสินใจแล้ว ค่าเริ่มต้น 15 บิล ปรับได้ · จำกัดเฉพาะการจอง ไม่ห้าม walk-in</td></tr><tr><td><code>terms.uncollectedDays</code></td><td><code>int</code></td><td>30</td><td>ไม่มารับเกินกี่วันหลังวันนัด จึงถือว่าเกินกำหนด (ข้อ 1, 4 ของเงื่อนไขร้าน)</td></tr><tr><td><code>terms.rewashMultiplier</code></td><td><code>int</code></td><td>2</td><td>ตัวคูณค่าซักใหม่เมื่อเกินกำหนด (ข้อ 1)</td></tr><tr><td><code>terms.compensationMultiplier</code></td><td><code>int</code></td><td>8</td><td>เพดานชดใช้ = ค่าซักชิ้นนั้น × ค่านี้ (ข้อ 3)</td></tr><tr><td><code>terms.version</code></td><td><code>string</code></td><td>—</td><td>เวอร์ชันข้อความเงื่อนไขที่แสดงในหน้ายืนยันบิล</td></tr></tbody></table></section><section id="open" class="tab"><h1>คำถามค้าง</h1><p class="lead">ต้องได้คำตอบจากร้านก่อนสร้างฟีเจอร์ที่เกี่ยวข้อง · แต่ละฟีเจอร์มีคำถามเฉพาะของตัวเองอยู่ในหน้า ฟีเจอร์</p><table class="t"><tbody><tr><th>Q01</th><td>รายการประเภทผ้าและราคาจริง</td></tr><tr><th>Q02</th><td>ร้านปิดวันไหน · เวลาปิดร้าน</td></tr><tr><th>Q03</th><td>เวลาตากโดยประมาณของแต่ละประเภท</td></tr><tr><th>Q04</th><td>อัตราค่าแรงต่อชิ้นต่อขั้น และรอบการจ่าย</td></tr><tr><th>Q05</th><td>จำนวนพนักงานแต่ละตำแหน่ง (ตัวเลขที่ได้มายังไม่ตรงกัน)</td></tr><tr><th>Q06</th><td>ผู้ให้บริการ SMS และงบต่อเดือน</td></tr><tr><th>Q07</th><td>โควตาข้อความ LINE OA ที่ร้านใช้ได้ต่อเดือน</td></tr><tr><th>Q08</th><td>จำนวนและขนาดตู้ ราว ที่มีอยู่</td></tr><tr><th>Q09</th><td>เงื่อนไขการยกเลิกบิล และการจ่ายมัดจำ</td></tr><tr><th>Q10</th><td>ข้อความเงื่อนไขข้อมูลส่วนบุคคลที่ร้านจะใช้</td></tr><tr><th>Q11</th><td>ประเภทปัญหาคุณภาพที่พบบ่อย</td></tr><tr><th>Q12</th><td>ลูกค้าส่วนใหญ่ใช้ LINE และสะดวกสแกน QR ที่ร้านไหม</td></tr><tr><th>Q13</th><td>✅ ตอบแล้ว: เจ้าของร้านเตรียมบิลของคนที่จะมารับวันนี้ไว้ล่วงหน้า แล้วตรวจซ้ำว่าผ้าพร้อม · ยังโทรแจ้งลูกค้าเมื่อบิลเสร็จ (รอบโทรยังอยู่)</td></tr><tr><th>Q14</th><td>✅ ตอบแล้ว: ใช้ LINE OA เดิมของร้าน · สร้าง OA ทดสอบแยกสำหรับพัฒนา · ไม่ต้องย้ายลูกค้า</td></tr><tr><th>Q15</th><td>✅ ตอบแล้ว: ตอนนี้ไม่จำกัด แต่เจ้าของร้านอยากมีช่วงเวลา เพราะร้านเล็กและที่จอดรถน้อย · ตัดสินใจ: ค่าเริ่มต้น 30 นาที 15 บิลต่อช่วง ปรับได้ · ไม่บังคับจอง walk-in ยังรับได้</td></tr><tr><th>Q16</th><td>✅ ตอบแล้ว: ลูกค้าไม่ใช้ LINE ได้ใบรับสั้นพิมพ์พร้อม QR · SMS เป็นงานอนาคต (backlog)</td></tr></tbody></table><h2>รวมคำถามจากทุกฟีเจอร์</h2><ul class="q"><li><a href="#F01">F01</a> มีคนอื่นนอกจากเจ้าของร้านใช้ Front Office ไหม</li><li><a href="#F02">F02</a> ความยาว PIN 4 หรือ 6 หลัก</li><li><a href="#F02">F02</a> ใช้เครื่องรุ่นไหน กล้องสแกนบาร์โค้ดได้ดีพอหรือไม่</li><li><a href="#F03">F03</a> ใครมีสิทธิ์รวมหรือแก้ไขข้อมูลลูกค้า</li><li><a href="#F04">F04</a> ผู้ให้บริการ SMS และราคาต่อข้อความ</li><li><a href="#F04">F04</a> ลูกค้าส่วนใหญ่รับ SMS และกรอกรหัสได้สะดวกไหม</li><li><a href="#F04">F04</a> ข้อความเงื่อนไขการเก็บข้อมูลส่วนบุคคล</li><li><a href="#F05">F05</a> ทดสอบบนมือถือไม่ได้จนกว่าจะเปิด scope openid และตั้ง Endpoint URL</li><li><a href="#F06">F06</a> รายการประเภทผ้าและราคาจริง · ตอนนี้ราคาว่างทั้งหมด</li><li><a href="#F07">F07</a> มีรับเงินหรือมัดจำตอนรับผ้าเข้าไหม</li><li><a href="#F08">F08</a> ข้อพิพาทเรื่องจำนวนผ้าหรือราคาเกิดบ่อยแค่ไหน</li><li><a href="#F08">F08</a> ให้เจ้าของร้านยืนยันแทนเมื่อลูกค้าออกไปแล้วได้ไหม</li><li><a href="#F09">F09</a> รุ่นเครื่องพิมพ์ป้าย และป้ายที่ทนการซักแห้ง</li><li><a href="#F09">F09</a> ร้านเลิกใช้เลขจากเล่มเดิม หรือใช้คู่กันช่วงเปลี่ยนผ่าน</li><li><a href="#F10">F10</a> ตู้และราวที่มีตอนนี้ และการแบ่งช่อง</li><li><a href="#F10">F10</a> ผ้าแขวนกับผ้าพับเก็บแยกตู้ไหม</li><li><a href="#F11">F11</a> ใครทำสถานีไหน ร้านมีตำแหน่งผู้ช่วยแยกจากช่างไหม</li><li><a href="#F11">F11</a> ลำดับขั้นจริง และข้ามขั้นได้ไหม</li><li><a href="#F11">F11</a> จัดรอบซักอย่างไร ต้องติดตามเป็นรอบไหม</li><li><a href="#F12">F12</a> เวลาตากโดยประมาณต่อประเภทผ้า</li><li><a href="#F13">F13</a> ประเภทปัญหาที่พบจริง</li><li><a href="#F13">F13</a> ร้านจัดการปัญหาอย่างไร แจ้งลูกค้าไหม</li><li><a href="#F13">F13</a> ที่เก็บรูป (ยังไม่เลือก)</li><li><a href="#F14">F14</a> โควตาข้อความของแผน LINE OA และค่าใช้จ่าย</li><li><a href="#F14">F14</a> ข้อความที่ร้านต้องการส่ง</li><li><a href="#F15">F15</a> เวลาส่ง และเลยวันนัดกี่วันจึงเตือน</li><li><a href="#F15">F15</a> แผนของ Vercel ที่ใช้รองรับ Cron ทุกชั่วโมงไหม (ยังไม่ได้ตรวจ)</li><li><a href="#F16">F16</a> ชื่อสถานะที่ลูกค้าเห็น</li><li><a href="#F17">F17</a> ใบเสร็จ: ระบบออกให้ไหม</li><li><a href="#F17">F17</a> หมายเลข PromptPay ของร้าน</li><li><a href="#F17">F17</a> จ่ายตอนรับหรือตอนคืน มีค้างชำระไหม</li><li><a href="#F18">F18</a> ค่าแรงต่อชิ้นหรือเหมา ต่างตามประเภทผ้าไหม</li><li><a href="#F18">F18</a> รอบการจ่าย</li><li><a href="#F19">F19</a> จำนวนวันปกติต่อประเภทผ้า (turnaroundDays)</li><li><a href="#F19">F19</a> วันหยุดประจำสัปดาห์ และเวลาปิดร้าน</li><li><a href="#F19">F19</a> ภาระงานเทียบเสื้อเชิ้ตของแต่ละประเภท เช่น สูท = 3 เชิ้ต (workUnits)</li><li><a href="#F19">F19</a> วันปกติร้านทำเสร็จได้ประมาณกี่ชิ้นเทียบเสื้อเชิ้ต (dailyCapacityUnits)</li><li><a href="#F21">F21</a> รายงานยอดขาย ยังไม่ได้ออกแบบ</li><li><a href="#F22">F22</a> ระยะเวลาเก็บข้อมูลลูกค้า</li><li><a href="#F22">F22</a> ข้อความนโยบายความเป็นส่วนตัว</li><li><a href="#F23">F23</a> ตรวจว่า auto-reply ของ OA เดิมชนกับ webhook ไหม (ทดสอบบน OA ทดสอบก่อน)</li><li><a href="#F23">F23</a> ค่าเริ่มต้น 30 นาที 15 บิลต่อช่วง เหมาะกับร้านจริงไหม (ปรับได้ในตั้งค่า)</li></ul><h2>Backlog · งานอนาคต</h2><table class="t"><tbody><tr><th>B-01</th><td>ส่งใบรับของทาง SMS ให้ลูกค้าที่ไม่ใช้ LINE</td><td>แทนการพิมพ์ใบรับสั้น · ใช้ผู้ให้บริการ SMS เดียวกับ OTP · มีค่าใช้จ่ายต่อข้อความ</td></tr><tr><th>B-02</th><td>วันนัดรับ ระดับ 3</td><td>เรียนรู้จากเวลาสแกนจริงเมื่อมีข้อมูลหลายเดือน</td></tr><tr><th>B-03</th><td>แจ้งปัญหาคุณภาพ (F13)</td><td>ตัดออกจากขอบเขตเมื่อ 26 พ.ย. 2026</td></tr><tr><th>B-04</th><td>จัดการค่าชดใช้ผ้าเสียหายในระบบ</td><td>ตอนนี้ทำนอกระบบ · ระบบคำนวณเพดาน 8 เท่าได้แล้ว</td></tr></tbody></table></section><section id="adr" class="tab"><h1>Architecture Decision Records (ADR)</h1><p class="lead">บันทึกการตัดสินใจด้านสถาปัตยกรรม · 1 การตัดสินใจ = 1 สไลด์ · รูปแบบ Context → Options → Decision → Consequences</p>
 <style>
-.adr{aspect-ratio:16/9;max-width:1120px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 30px;display:grid;grid-template-rows:auto 1fr;gap:14px;box-shadow:0 2px 10px #0000000d;margin:10px 0 22px;font-size:15.5px;line-height:1.55}
+.adr{aspect-ratio:16/9;max-width:1120px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 30px;display:grid;grid-template-rows:auto 1fr;gap:14px;box-shadow:0 2px 10px #0000000d;margin:10px 0 22px;font-size:14.5px;line-height:1.45}
 .adr-h{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:10px}
 .adr-h .no{font-weight:700;color:#fff;background:var(--ink);border-radius:6px;padding:2px 10px;font-size:14px}
 .adr-h h2{margin:0;font-size:25px;flex:1}
 .adr-h .st{background:var(--acc2);color:var(--acc);font-weight:600;border-radius:999px;padding:2px 12px;font-size:12.5px}
-.adr-b{display:grid;grid-template-columns:1fr 1.55fr 1.15fr;gap:18px;min-height:0}
+.adr-b{display:grid;grid-template-columns:0.95fr 1.85fr 1.1fr;gap:18px;min-height:0}
 .adr-b h3{margin:0 0 8px;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
 .adr-b ul{margin:0;padding-left:18px}.adr-b li{margin:2px 0}
-.adr-opt{width:100%;border-collapse:collapse;font-size:14.5px}
-.adr-opt th,.adr-opt td{border-bottom:1px solid var(--line);padding:6px 7px;vertical-align:top;text-align:left}
+.adr-opt{width:100%;border-collapse:collapse;font-size:13.5px}
+.adr-opt th,.adr-opt td{border-bottom:1px solid var(--line);padding:5px 7px;vertical-align:top;text-align:left}
 .adr-opt th{background:#f6f7f8;font-weight:600}
 .adr-opt tr.pick td{background:var(--acc2)}
 .adr-opt td:first-child{font-weight:600;white-space:nowrap}
@@ -220,7 +220,87 @@ footer{margin-top:40px;color:var(--mut);font-size:12.5px}
   </div>
 </div>
 
-<p class="adr-next">ADR ถัดไป (กำลังพิจารณา): 002 โฮสต์ Vercel + Supabase · 003 Server Actions แทน GraphQL · 004 วันนัดรับระดับ 2 · 005 ยืนยันบิลบนจอหน้าร้าน · 006 LINE OA เดิมของร้าน · 007 เงินเก็บเป็นสตางค์</p>
+<div class="adr" id="ADR-002">
+  <div class="adr-h"><span class="no">ADR-002</span><h2>ใช้ PostgreSQL (ฐานข้อมูลเชิงสัมพันธ์) เป็นฐานข้อมูลหลัก</h2><span class="st">Accepted</span></div>
+  <div class="adr-b">
+    <div>
+      <h3>Context · บริบท</h3>
+      <ul>
+        <li>ข้อมูล<b>สัมพันธ์กันแน่น</b>: ลูกค้า → บิล → ผ้ารายชิ้น → ประวัติสแกน → ช่องเก็บ → พนักงาน → ค่าแรง</li>
+        <li>ต้องเปลี่ยนหลายตาราง<b>พร้อมกันหรือไม่เปลี่ยนเลย</b> เช่น สแกนผ้า = สถานะชิ้น + ประวัติ</li>
+        <li>ต้อง<b>กันข้อมูลซ้ำ</b>: เบอร์ลูกค้า · เลขบิลต่อปี</li>
+        <li>ต้อง<b>สรุปตัวเลข</b>: ค่าแรงต่อคน · งานต่อวันเพื่อเสนอวันนัด</li>
+        <li>ปริมาณเล็ก (~60 บิล/วัน) · ใช้กับ Next.js บน serverless</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Options · ทางเลือก</h3>
+      <table class="adr-opt">
+        <tr><th>ทางเลือก</th><th>ข้อดี</th><th>ข้อเสีย</th></tr>
+        <tr class="pick"><td>✓ PostgreSQL</td><td>Transaction ครบ · FK และ unique บังคับที่ฐานข้อมูล · SQL สรุปยอดเก่ง · มี JSON</td><td>serverless ต้องใช้ connection pooler</td></tr>
+        <tr><td>MySQL</td><td>เชิงสัมพันธ์ แพร่หลาย</td><td>ทำได้ใกล้เคียง แต่ partial index และ JSON ด้อยกว่า</td></tr>
+        <tr><td>SQLite</td><td>ง่าย ไม่ต้องมีเซิร์ฟเวอร์</td><td>serverless ไม่มีดิสก์ถาวร · เขียนพร้อมกันได้จำกัด</td></tr>
+        <tr><td>MongoDB <small>(NoSQL)</small></td><td>schema ยืดหยุ่น · เก็บบิลกับผ้าในเอกสารเดียว</td><td>ไม่มี FK · join ข้ามคอลเลกชันยาก · ข้อมูลไม่สอดคล้องได้ง่าย</td></tr>
+        <tr><td>Firestore <small>(NoSQL)</small></td><td>realtime · ออฟไลน์บนมือถือ</td><td>ไม่มี join · สรุปยอดยาก · คิดเงินต่อการอ่าน · ผูกกับ Google</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Decision · ตัดสินใจ</h3>
+      <div class="adr-dec"><b>PostgreSQL</b> บน Supabase ผ่าน <b>Prisma</b> · บังคับ unique / FK ที่ฐานข้อมูล · ประวัติสแกนเพิ่มอย่างเดียว · เงินเก็บเป็นสตางค์ · JSON ใช้เฉพาะสำเนาบิลที่ยืนยัน · ไม่ใช้ Redis</div>
+      <h3>Consequences · ผลที่ตามมา</h3>
+      <ul class="adr-pos">
+        <li>ฐานข้อมูลกันข้อมูลผิดเอง ไม่พึ่งโค้ดอย่างเดียว</li>
+        <li>รายงานและค่าแรงสรุปด้วย SQL ได้ตรง</li>
+      </ul>
+      <ul class="adr-neg">
+        <li>แก้ schema ต้องทำ migration ทุกครั้ง</li>
+        <li>serverless เปิด connection เยอะ → ใช้ pooler ของ Supabase</li>
+        <li>แผนฟรีมีข้อจำกัด → ใช้แผนเสียเงินเมื่อใช้งานจริง · เป็น PostgreSQL มาตรฐาน ย้ายผู้ให้บริการได้</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="adr" id="ADR-003">
+  <div class="adr-h"><span class="no">ADR-003</span><h2>ใช้ Supabase เป็นผู้ให้บริการ PostgreSQL บนคลาวด์</h2><span class="st">Accepted</span></div>
+  <div class="adr-b">
+    <div>
+      <h3>Context · บริบท</h3>
+      <ul>
+        <li>ใช้ <b>PostgreSQL</b> (ADR-002) · แอปรันบน <b>Vercel serverless</b></li>
+        <li>ผู้พัฒนา 1 คน <b>ไม่มีผู้ดูแลฐานข้อมูล</b> · ต้องมี backup ให้เอง</li>
+        <li>งบน้อย · ต้องมีแผนฟรีช่วงพัฒนา</li>
+        <li>ร้านอยู่ไทย · ต้องการ <b>region ใกล้</b> ให้ตอบเร็ว</li>
+        <li>ข้อมูลลูกค้าอยู่ใต้ <b>PDPA</b> · ต้องคุมสิทธิ์และสำรองข้อมูล</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Options · ทางเลือก</h3>
+      <table class="adr-opt">
+        <tr><th>ทางเลือก</th><th>ข้อดี</th><th>ข้อเสีย</th></tr>
+        <tr class="pick"><td>✓ Supabase</td><td>Postgres มาตรฐาน · มี pooler สำหรับ serverless · backup · dashboard ใช้ง่าย · มีแผนฟรี</td><td>แผนฟรีหยุดเมื่อไม่ใช้ 7 วัน · ใช้จริงต้อง Pro (เริ่ม $25/เดือน)</td></tr>
+        <tr><td>AWS RDS / Aurora</td><td>มาตรฐานองค์กร ขยายได้มาก</td><td>ตั้งค่า network และสิทธิ์ซับซ้อน · ค่าใช้จ่ายคาดยากหลังเครดิตหมด</td></tr>
+        <tr><td>GCP Cloud SQL</td><td>managed เสถียร</td><td>ไม่มีแผนฟรีถาวร · ตั้งค่าซับซ้อนสำหรับคนเดียว</td></tr>
+        <tr><td>Neon</td><td>serverless Postgres หยุดเองเมื่อไม่ใช้ · แตก branch ได้</td><td>ตื่นจากหยุดมีความหน่วง · เงื่อนไขราคาเพิ่งเปลี่ยน</td></tr>
+        <tr><td>VPS ติดตั้งเอง</td><td>ถูก ควบคุมได้เต็มที่</td><td>ต้องดูแล backup ความปลอดภัย และอัปเดตเอง</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Decision · ตัดสินใจ</h3>
+      <div class="adr-dec"><b>Supabase</b> region สิงคโปร์ · แผนฟรีช่วงพัฒนา → <b>Pro เมื่อใช้งานจริง</b> · ใช้เฉพาะ <b>Postgres + pooler</b> ไม่ผูกกับ Auth / Storage ของ Supabase · OA ทดสอบและฐานข้อมูลทดสอบแยกจากของจริง</div>
+      <h3>Consequences · ผลที่ตามมา</h3>
+      <ul class="adr-pos">
+        <li>ไม่ต้องดูแลเซิร์ฟเวอร์ฐานข้อมูลเอง</li>
+        <li>เป็น Postgres มาตรฐาน · ย้ายไป RDS / Cloud SQL ได้ด้วย <code>pg_dump</code></li>
+      </ul>
+      <ul class="adr-neg">
+        <li>มีค่ารายเดือนเมื่อใช้งานจริง</li>
+        <li>พึ่งผู้ให้บริการ ถ้าล่มร้านใช้ระบบไม่ได้</li>
+        <li>แผนฟรีถูกหยุดได้ → ห้ามใช้แผนฟรีกับข้อมูลจริง</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<p class="adr-next">ADR ถัดไป (กำลังพิจารณา): 004 โฮสต์แอปบน Vercel · 005 Server Actions แทน GraphQL · 006 วันนัดรับระดับ 2 · 007 ยืนยันบิลบนจอหน้าร้าน · 008 LINE OA เดิมของร้าน · 009 เงินเก็บเป็นสตางค์</p>
 </section>
 <footer>อัปเดต 26 พ.ย. 2026 · อ้างอิง prisma/schema.prisma และ src/modules ใน branch feature/bill-module</footer></main></div>
 <script>mermaid.initialize({startOnLoad:false,securityLevel:"strict",theme:"neutral"});
