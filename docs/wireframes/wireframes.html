@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ศรีบริสุทธิ์ · Wireframe</title>
+<style>
+  :root{--k:#111;--g1:#444;--g2:#888;--g3:#bbb;--g4:#e6e6e6;--g5:#f4f4f4;--w:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fafafa;color:var(--k);font:14px/1.45 "Sukhumvit Set","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif}
+  header{padding:28px 40px 8px}
+  h1{margin:0;font-size:24px}
+  .sub{color:var(--g1);margin-top:4px}
+  section{padding:18px 40px 34px;border-top:1px solid var(--g4)}
+  h2{font-size:18px;margin:6px 0 2px}
+  .meta{color:var(--g1);font-size:13px;margin-bottom:16px}
+  .row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+  .step{display:flex;flex-direction:column;gap:8px}
+  .cap{font-size:13px;color:var(--g1);max-width:300px}
+  .cap b{color:var(--k)}
+  .n{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--k);color:#fff;text-align:center;font-size:12px;line-height:20px;margin-right:6px}
+
+  /* phone frame */
+  .phone{width:300px;height:600px;border:2px solid var(--k);border-radius:28px;background:var(--w);overflow:hidden;display:flex;flex-direction:column;position:relative}
+  .notch{height:22px;display:flex;justify-content:center;align-items:center}
+  .notch i{width:70px;height:6px;border-radius:3px;background:var(--g3)}
+  .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1.5px solid var(--k);font-weight:600}
+  .bar .x{margin-left:auto;font-weight:400;color:var(--g2);font-size:12px}
+  .body{flex:1;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+  .foot{padding:10px 12px;border-top:1.5px solid var(--k);display:flex;gap:8px}
+
+  /* desktop frame */
+  .desk{width:900px;height:560px;border:2px solid var(--k);border-radius:8px;background:var(--w);display:flex;flex-direction:column;overflow:hidden}
+  .chrome{height:26px;border-bottom:1.5px solid var(--k);display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--g5)}
+  .chrome i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--g1)}
+  .chrome span{margin-left:12px;font-size:11px;color:var(--g1);border:1px solid var(--g3);padding:1px 10px;border-radius:4px;background:#fff}
+  .dwrap{flex:1;display:flex;overflow:hidden}
+  .side{width:150px;border-right:1.5px solid var(--k);padding:12px 10px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+  .side .logo{font-weight:700;margin-bottom:8px}
+  .side div.on{background:var(--k);color:#fff;border-radius:4px;padding:4px 8px}
+  .side div.it{padding:4px 8px;color:var(--g1)}
+  .main{flex:1;padding:14px 16px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+
+  /* primitives */
+  .box{border:1.5px solid var(--k);border-radius:8px;padding:10px}
+  .soft{border:1.5px dashed var(--g2);border-radius:8px;padding:10px;color:var(--g1)}
+  .btn{border:1.5px solid var(--k);border-radius:8px;padding:9px 12px;text-align:center;font-weight:600;flex:1}
+  .btn.p{background:var(--k);color:#fff}
+  .btn.s{flex:0 0 auto}
+  .in{border:1.5px solid var(--k);border-radius:6px;padding:7px 9px;color:var(--g2);background:#fff}
+  .lbl{font-size:11px;color:var(--g1);margin-bottom:2px}
+  .chip{display:inline-block;border:1.5px solid var(--k);border-radius:999px;padding:1px 9px;font-size:12px;white-space:nowrap}
+  .chip.f{background:var(--k);color:#fff}
+  .chip.d{border-style:dashed;color:var(--g1);border-color:var(--g2)}
+  .muted{color:var(--g1)}
+  .sm{font-size:12px}
+  .big{font-size:20px;font-weight:700}
+  .flex{display:flex;align-items:center;gap:8px}
+  .between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .line{height:8px;border-radius:4px;background:var(--g4)}
+  .img{border:1.5px solid var(--g2);border-radius:6px;background:
+       linear-gradient(to top right,transparent calc(50% - .75px),var(--g3) 50%,transparent calc(50% + .75px)),
+       linear-gradient(to bottom right,transparent calc(50% - .75px),var(--g3) 50%,transparent calc(50% + .75px));}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{border-bottom:1px solid var(--g3);padding:6px 6px;text-align:left}
+  th{font-size:11px;color:var(--g1);font-weight:600;border-bottom:1.5px solid var(--k)}
+  .r{text-align:right}
+  .note{font-size:11px;color:var(--g1);border-left:3px solid var(--g3);padding-left:6px}
+  .opt{border:1.5px solid var(--g3);border-radius:8px;padding:9px 10px;display:flex;align-items:center;gap:8px;color:var(--g1)}
+  .opt.on{border:2.5px solid var(--k);color:var(--k);font-weight:600}
+  .opt .rad{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--g2)}
+  .opt.on .rad{border:4px solid var(--k)}
+  .cam{flex:1;background:var(--g1);border-radius:10px;position:relative;display:flex;align-items:center;justify-content:center}
+  .cam .tgt{width:170px;height:170px;border:3px solid #fff;border-radius:14px;opacity:.9}
+  .cam .t{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#fff;font-size:12px}
+  .full{position:absolute;inset:0;background:var(--k);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px}
+  .full .ok{width:86px;height:86px;border-radius:50%;border:4px solid #fff;display:flex;align-items:center;justify-content:center;font-size:44px}
+  .pin{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .pin div{border:1.5px solid var(--k);border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:18px}
+  .dots{display:flex;gap:10px;justify-content:center}
+  .dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--k)}
+  .dots i.f{background:var(--k)}
+  .tl{display:flex;flex-direction:column;gap:0}
+  .tl .s{display:flex;gap:8px;align-items:flex-start;font-size:12px;padding-bottom:6px}
+  .tl .s i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--k);margin-top:4px;flex:0 0 auto}
+  .tl .s.f i{background:var(--k)}
+  .tl .s.d{color:var(--g2)} .tl .s.d i{border-color:var(--g3)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--g1);margin-top:10px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ศรีบริสุทธิ์ ซักแห้ง · Wireframe หน้าจอตัวอย่าง</h1>
+  <div class="sub">ขาวดำ · low-fidelity · ข้อมูลในจอเป็นตัวอย่าง ราคาแสดง “—” เพราะร้านยังไม่ให้ราคาจริง (ตาม spec F06)</div>
+  <div class="legend">
+    <span><span class="chip f">ดำ</span> ปุ่มหลัก / สถานะปัจจุบัน</span>
+    <span><span class="chip">ขอบดำ</span> ปุ่มรอง / ช่องกรอก</span>
+    <span><span class="chip d">เส้นประ</span> ยังไม่ถึง / เลือกไม่ได้</span>
+  </div>
+</header>
+
+<!-- ============ 1. FRONT OFFICE INTAKE ============ -->
+<section>
+  <h2>1 · Front Office — รับผ้าเข้าและให้ลูกค้ายืนยันบนจอ</h2>
+  <div class="meta">ผู้ใช้: เจ้าของร้าน · คอมพิวเตอร์ที่เคาน์เตอร์ · F07 รับผ้าเข้า · F08 ยืนยันบนจอหน้าร้าน · หน้าจอ <code>/intake</code> → <code>/intake/[billId]/confirm</code></div>
+
+  <div class="row">
+    <div class="step">
+      <div class="desk">
+        <div class="chrome"><i></i><i></i><i></i><span>/intake</span></div>
+        <div class="dwrap">
+          <div class="side">
+            <div class="logo">ศรีบริสุทธิ์</div>
+            <div class="on">รับผ้าเข้า</div>
+            <div class="it">เตรียมผ้า / ส่งมอบ</div>
+            <div class="it">รายการโทร</div>
+            <div class="it">ลูกค้า</div>
+            <div class="it">ประเภทผ้า</div>
+            <div class="it">รายงาน</div>
+            <div class="it">ตั้งค่า</div>
+          </div>
+          <div class="main">
+            <div class="between"><div class="big">รับผ้าเข้า · บิลร่าง</div><span class="chip d">ยังไม่มีเลขบิล</span></div>
+
+            <div class="flex" style="align-items:flex-end">
+              <div style="flex:1"><div class="lbl">เบอร์โทรลูกค้า</div><div class="in">08x-xxx-xxxx</div></div>
+              <div class="box" style="flex:2;padding:7px 10px">
+                <div class="between"><b>คุณตัวอย่าง ใจดี</b><span class="chip">ผูก LINE แล้ว</span></div>
+                <div class="sm muted">ลูกค้าเก่า · บิลที่ยังเปิด 1 บิล</div>
+              </div>
+              <div class="btn s">+ ลูกค้าใหม่</div>
+            </div>
+
+            <table>
+              <tr><th style="width:28px">#</th><th>ประเภทผ้า</th><th style="width:60px">จำนวน</th><th style="width:90px" class="r">ราคา/ชิ้น</th><th>หมายเหตุ</th><th style="width:80px" class="r">รวม</th><th style="width:24px"></th></tr>
+              <tr><td>1</td><td><div class="in" style="padding:3px 7px;color:#111">เสื้อเชิ้ต ▾</div></td><td>3</td><td class="r">—</td><td class="muted">คราบที่ปก</td><td class="r">—</td><td class="muted">✕</td></tr>
+              <tr><td>2</td><td><div class="in" style="padding:3px 7px;color:#111">กางเกงสแล็ค ▾</div></td><td>2</td><td class="r">—</td><td class="muted">—</td><td class="r">—</td><td class="muted">✕</td></tr>
+              <tr><td>3</td><td><div class="in" style="padding:3px 7px;color:#111">สูท ▾</div></td><td>1</td><td class="r">—</td><td class="muted">กระดุมหลวม 1 เม็ด</td><td class="r">—</td><td class="muted">✕</td></tr>
+              <tr><td></td><td colspan="6"><span class="muted">+ เพิ่มแถว (Enter)</span></td></tr>
+            </table>
+
+            <div class="flex" style="margin-top:auto;align-items:stretch">
+              <div class="box" style="flex:1">
+                <div class="lbl">วันนัดรับ (ระบบเสนอ)</div>
+                <div class="between"><b>วันที่ __ / __ / ____</b><span class="sm muted">แก้ได้ ✎</span></div>
+                <div class="note" style="margin-top:6px">ระบบเสนอจากวันทำงานของประเภทผ้า · ห้ามเลือกวันย้อนหลัง</div>
+              </div>
+              <div class="box" style="flex:1">
+                <div class="between"><span class="muted">จำนวนชิ้น</span><b>6 ชิ้น</b></div>
+                <div class="between"><span class="muted">ยอดรวม (คิดที่เซิร์ฟเวอร์)</span><span class="big">฿ —</span></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;width:200px">
+                <div class="btn p">ให้ลูกค้าตรวจ →</div>
+                <div class="btn">บันทึกร่าง</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cap"><span class="n">1</span><b>บันทึกผ้ารายชิ้น</b> ค้นลูกค้าจากเบอร์ เพิ่มแถวผ้า ระบบคิดยอดและเสนอวันนัด แล้วกด “ให้ลูกค้าตรวจ”</div>
+    </div>
+
+    <div class="step">
+      <div class="desk">
+        <div class="chrome"><i></i><i></i><i></i><span>/intake/[billId]/confirm · โหมดลูกค้า</span></div>
+        <div class="main" style="padding:22px 34px;gap:14px;font-size:16px">
+          <div class="between"><div style="font-size:26px;font-weight:700">กรุณาตรวจรายการผ้าของคุณ</div><span class="sm muted">ออกจากโหมดนี้ได้ด้วยปุ่มเจ้าของร้านเท่านั้น</span></div>
+          <div class="flex" style="align-items:stretch;gap:18px;flex:1">
+            <div class="box" style="flex:1.4">
+              <table style="font-size:16px">
+                <tr><th>รายการ</th><th class="r">จำนวน</th><th class="r">ราคา</th></tr>
+                <tr><td>เสื้อเชิ้ต <span class="sm muted">· คราบที่ปก</span></td><td class="r">3</td><td class="r">—</td></tr>
+                <tr><td>กางเกงสแล็ค</td><td class="r">2</td><td class="r">—</td></tr>
+                <tr><td>สูท <span class="sm muted">· กระดุมหลวม</span></td><td class="r">1</td><td class="r">—</td></tr>
+              </table>
+              <div class="between" style="margin-top:12px"><b>ยอดรวม</b><span style="font-size:28px;font-weight:700">฿ —</span></div>
+              <div class="between"><b>วันนัดรับ</b><span style="font-size:20px;font-weight:700">__ / __ / ____</span></div>
+            </div>
+            <div class="box" style="flex:1;font-size:13px">
+              <b style="font-size:15px">เงื่อนไขของร้าน</b>
+              <ol style="padding-left:18px;margin:8px 0;display:flex;flex-direction:column;gap:6px">
+                <li>เกินกำหนด 30 วันและต้องซักใหม่ คิดค่าซัก 2 เท่า</li>
+                <li>ใบรับหายต้องรีบแจ้งร้าน</li>
+                <li>ร้านทำผ้าเสียหาย ชดใช้ไม่เกิน 8 เท่าของค่าซัก</li>
+                <li>ไม่มารับภายใน 1 เดือน ร้านไม่รับผิดชอบ</li>
+              </ol>
+            </div>
+          </div>
+          <div class="flex" style="gap:18px">
+            <div class="btn" style="padding:16px;font-size:18px">ขอแก้ไข (บอกเจ้าของร้าน)</div>
+            <div class="btn p" style="padding:16px;font-size:20px;flex:1.6">✓ ยืนยันรายการ</div>
+          </div>
+        </div>
+      </div>
+      <div class="cap"><span class="n">2</span><b>หันจอให้ลูกค้า</b> ตัวอักษรใหญ่ ไม่มีเมนู ลูกค้ากดยืนยัน หรือขอแก้ → กลับไปบิลร่าง</div>
+    </div>
+
+    <div class="step">
+      <div class="desk" style="width:600px">
+        <div class="chrome"><i></i><i></i><i></i><span>/intake/[billId]/labels</span></div>
+        <div class="main">
+          <div class="between"><div class="big">ยืนยันแล้ว · บิลเลขที่ ____</div><span class="chip f">ยืนยันแล้ว</span></div>
+          <div class="box">
+            <div class="between"><b>ใบรับของ</b><span class="chip">ลูกค้าผูก LINE แล้ว</span></div>
+            <div class="sm muted" style="margin-top:4px">ระบบส่งใบรับของเข้า LINE ของลูกค้าแล้ว ✓</div>
+            <div class="note" style="margin-top:6px">ถ้ายังไม่ผูก LINE → ปุ่ม “พิมพ์ใบรับสั้น + QR” (ลูกค้าใช้ QR ผูก LINE ภายหลัง)</div>
+          </div>
+          <div class="lbl">ป้ายติดผ้า 6 ชิ้น</div>
+          <div class="flex" style="flex-wrap:wrap;gap:8px">
+            <div class="box" style="width:120px;padding:6px"><div class="img" style="height:50px"></div><div class="sm">ชิ้น 1/6 · เชิ้ต</div></div>
+            <div class="box" style="width:120px;padding:6px"><div class="img" style="height:50px"></div><div class="sm">ชิ้น 2/6 · เชิ้ต</div></div>
+            <div class="box" style="width:120px;padding:6px"><div class="img" style="height:50px"></div><div class="sm">ชิ้น 3/6 · เชิ้ต</div></div>
+            <div class="soft" style="width:120px;padding:6px;text-align:center">+3 ชิ้น</div>
+          </div>
+          <div class="flex" style="margin-top:auto"><div class="btn">พิมพ์ใบรับสั้น</div><div class="btn p">พิมพ์ป้ายทั้งหมด</div></div>
+        </div>
+      </div>
+      <div class="cap"><span class="n">3</span><b>ออกเลขบิลและพิมพ์ป้าย</b> เลขบิลออกหลังยืนยันเท่านั้น ส่งใบรับเข้า LINE หรือพิมพ์ใบรับสั้น</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. BACK OFFICE SCAN ============ -->
+<section>
+  <h2>2 · Back Office — สแกน QR ผ้า แล้วเลือกสถานะที่จะอัปเดต</h2>
+  <div class="meta">ผู้ใช้: ผู้ช่วย · ช่างซัก · ช่างรีด · มือถือของร้าน · F11 · หน้าจอ <code>/scan</code></div>
+  <div class="row">
+
+    <div class="step">
+      <div class="phone"><div class="notch"><i></i></div>
+        <div class="bar">Back Office<span class="x">เครื่อง: มือถือ 2</span></div>
+        <div class="body" style="justify-content:center;gap:18px">
+          <div style="text-align:center"><div class="img" style="width:64px;height:64px;border-radius:50%;margin:0 auto"></div><b>สมชาย (ช่างซัก)</b><div class="sm muted">เครื่องนี้ผูกกับคุณ</div></div>
+          <div style="text-align:center" class="muted">ใส่ PIN 4 หลัก</div>
+          <div class="dots"><i class="f"></i><i class="f"></i><i></i><i></i></div>
+          <div class="pin" style="padding:0 26px">
+            <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div style="border:none"></div><div>0</div><div style="border:none;font-size:13px">ลบ</div>
+          </div>
+        </div>
+      </div>
+      <div class="cap"><span class="n">1</span><b>ปลดล็อกด้วย PIN</b> เครื่องผูกกับคน ระบบจึงรู้ว่าใครสแกน (ใช้นับค่าแรง)</div>
+    </div>
+
+    <div class="step">
+      <div class="phone"><div class="notch"><i></i></div>
+        <div class="bar">สแกนผ้า<span class="x">วันนี้: 42 ชิ้น</span></div>
+        <div class="body">
+          <div class="cam"><div class="tgt"></div><div class="t">ส่อง QR ที่ป้ายผ้า</div></div>
+          <div class="between sm"><span class="muted">สแกนล่าสุด</span><span>ชิ้น 2/6 · บิล ____ → รอรีด</span></div>
+          <div class="flex"><div class="btn">พิมพ์รหัสเอง</div><div class="btn">ย้อนกลับล่าสุด</div></div>
+        </div>
+      </div>
+      <div class="cap"><span class="n">2</span><b>สแกน QR ที่ป้ายผ้า</b> เปิดกล้องค้างไว้ สแกนชิ้นต่อชิ้นได้เร็ว</div>
+    </div>
+
+    <div class="step">
+      <div class="phone"><div class="notch"><i></i></div>
+        <div class="bar">← เลือกสถานะ<span class="x">ชิ้น 3/6</span></div>
+        <div class="body" style="gap:8px">
+          <div class="box" style="padding:8px 10px">
+            <div class="between"><b>เสื้อเชิ้ต · ชิ้น 3/6</b><span class="sm muted">บิล ____</span></div>
+            <div class="sm muted">หมายเหตุ: คราบที่ปก · นัดรับ __/__</div>
+            <div class="flex" style="margin-top:4px"><span class="sm muted">ตอนนี้</span><span class="chip f">ตาก</span><span class="sm muted">ราว R-03</span></div>
+          </div>
+          <div class="lbl">อัปเดตเป็น</div>
+          <div class="opt"><span class="rad"></span>กำลังซัก</div>
+          <div class="opt"><span class="rad"></span>ตาก <span class="sm" style="margin-left:auto">ต้องสแกนราว</span></div>
+          <div class="opt on"><span class="rad"></span>รอรีด <span class="chip" style="margin-left:auto">ขั้นถัดไป</span></div>
+          <div class="opt"><span class="rad"></span>รอเก็บ <span class="sm" style="margin-left:auto">ข้ามขั้น</span></div>
+          <div class="opt"><span class="rad"></span>พร้อมรับ <span class="sm" style="margin-left:auto">ต้องสแกนช่อง</span></div>
+          <div class="note">เลือกข้ามขั้น → ต้องใส่เหตุผลก่อนบันทึก</div>
+        </div>
+        <div class="foot"><div class="btn p" style="padding:12px">บันทึก “รอรีด”</div></div>
+      </div>
+      <div class="cap"><span class="n">3</span><b>เลือกสถานะ</b> ระบบเลือกขั้นถัดไปให้ก่อน แตะเปลี่ยนได้ · ตาก/พร้อมรับ ต้องสแกนราวหรือช่องต่อ</div>
+    </div>
+
+    <div class="step">
+      <div class="phone"><div class="notch"><i></i></div>
+        <div class="bar">สแกนผ้า</div>
+        <div class="body"></div>
+        <div class="full">
+          <div class="ok">✓</div>
+          <div style="font-size:22px;font-weight:700">บันทึกแล้ว</div>
+          <div>เสื้อเชิ้ต ชิ้น 3/6 → <b>รอรีด</b></div>
+          <div class="sm" style="opacity:.75">มีเสียงยืนยัน · ไม่สำเร็จ = จอลายขวาง + เสียงเตือน</div>
+          <div style="border:1.5px solid #fff;border-radius:8px;padding:10px 18px;margin-top:16px">สแกนชิ้นต่อไป</div>
+          <div class="sm" style="opacity:.75;text-decoration:underline">ย้อนกลับรายการนี้</div>
+        </div>
+      </div>
+      <div class="cap"><span class="n">4</span><b>ยืนยันเต็มจอ</b> เห็นผลชัดโดยไม่ต้องอ่าน แล้วกลับไปกล้องทันที · ย้อนกลับ = เพิ่มรายการแก้ ไม่ลบของเดิม</div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:14px;max-width:900px">หมายเหตุ: spec F11 ตอนนี้ให้เลือกสถานีก่อนแล้วสแกน (สถานะตามสถานี) · wireframe นี้ทำตามแบบ “สแกนก่อน แล้วเลือกสถานะ” ตามที่ขอ ถ้าใช้แบบนี้ต้องแก้ F11 ให้ตรงกัน</div>
+</section>
+
+<!-- ============ 3. CUSTOMER LIFF ============ -->
+<section>
+  <h2>3 · Customer App (LINE LIFF) — ลูกค้าดูสถานะผ้าและแจ้งมารับ</h2>
+  <div class="meta">ผู้ใช้: ลูกค้า · เปิดจากเมนู LINE OA · F16 ดูสถานะ · F23 แจ้งมารับล่วงหน้า · หน้าจอ <code>/status</code> → <code>/status/[billId]</code></div>
+  <div class="row">
+
+    <div class="step">
+      <div class="phone"><div class="notch"><i></i></div>
+        <div class="bar">ศรีบริสุทธิ์ ซักแห้ง<span class="x">LINE ✕</span></div>
+        <div class="body">
+          <div class="flex"><div class="img" style="width:36px;height:36px;border-radius:50%"></div><div><b>สวัสดี คุณตัวอย่าง</b><div class="sm muted">บิลที่ยังไม่ได้รับ 2 บิล</div></div></div>
+          <div class="box">
+            <div class="between"><b>บิล ____</b><span class="chip">กำลังทำ</span></div>
+            <div class="sm muted">6 ชิ้น · นัดรับ __/__ · ฿ —</div>
+            <div class="line" style="margin-top:8px;background:linear-gradient(90deg,#111 50%,#e6e6e6 50%)"></div>
+            <div class="sm" style="margin-top:4px">พร้อมรับ 3/6 ชิ้น</div>
+          </div>
+          <div class="box">
+            <div class="between"><b>บิล ____</b><span class="chip f">พร้อมรับ</span></div>
+            <div class="sm muted">4 ชิ้น · นัดรับ __/__ · ฿ —</div>
+            <div class="line" style="margin-top:8px;background:#111"></div>
+            <div class="sm" style="margin-top:4px">พร้อมรับ 4/4 ชิ้น</div>
+          </div>
+          <div class="soft sm" style="text-align:center">ประวัติบิลที่รับแล้ว ›</div>
+        </div>
+      </div>
+      <div class="cap"><span class="n">1</span><b>รายการบิล</b> ยืนยันตัวตนจาก LINE อัตโนมัติ ไม่ต้องใส่รหัส เห็นทุกบิลที่ยังไม่ได้รับ</div>
+    </div>
+
+    <div class="step">
+      <div class="phone"><div class="notch"><i></i></div>
+        <div class="bar">‹ บิล ____<span class="x">ใบรับ PDF</span></div>
+        <div class="body" style="gap:8px">
+          <div class="box" style="padding:8px 10px">
+            <div class="between"><span class="muted sm">นัดรับ</span><b>__ / __ / ____</b></div>
+            <div class="between"><span class="muted sm">ยอดชำระ</span><b>฿ —</b></div>
+          </div>
+          <div class="lbl">สถานะรายชิ้น</div>
+          <div class="between sm"><span>เสื้อเชิ้ต ชิ้น 1–3</span><span class="chip f">พร้อมรับ</span></div>
+          <div class="between sm"><span>กางเกงสแล็ค ชิ้น 4</span><span class="chip">กำลังทำ</span></div>
+          <div class="between sm"><span>กางเกงสแล็ค ชิ้น 5</span><span class="chip">กำลังทำ</span></div>
+          <div class="between sm"><span>สูท ชิ้น 6</span><span class="chip d">รับแล้ว (ร้านรับผ้า)</span></div>
+          <div class="lbl" style="margin-top:4px">ลำดับขั้น (ลูกค้าเห็นแบบย่อ)</div>
+          <div class="tl">
+            <div class="s f"><i></i>รับผ้าแล้ว · __/__ 10:12</div>
+            <div class="s f"><i></i>กำลังทำ · ซัก ตาก รีด</div>
+            <div class="s d"><i></i>พร้อมรับ</div>
+          </div>
+        </div>
+        <div class="foot"><div class="btn p">แจ้งมารับผ้า</div></div>
+      </div>
+      <div class="cap"><span class="n">2</span><b>รายละเอียดบิล</b> สถานะรายชิ้นแบบย่อ 3 ขั้น วันนัด ยอดชำระ เปิดใบรับ PDF ได้</div>
+    </div>
+
+    <div class="step">
+      <div class="phone"><div class="notch"><i></i></div>
+        <div class="bar">‹ แจ้งมารับผ้า</div>
+        <div class="body" style="gap:8px">
+          <div class="soft sm">ยังไม่เสร็จ 3 ชิ้น (ชิ้น 4–6) คาดว่าเสร็จ __/__</div>
+          <div class="opt on"><span class="rad"></span>รับเฉพาะชิ้นที่พร้อม (3 ชิ้น)</div>
+          <div class="opt"><span class="rad"></span>รอรับพร้อมกันทั้งบิล</div>
+          <div class="lbl" style="margin-top:4px">วันที่มารับ</div>
+          <div class="in" style="color:#111">วันนี้ __/__ ▾</div>
+          <div class="lbl">ช่วงเวลา (ช่วงละ 30 นาที)</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <span class="chip d" style="text-align:center">10:00 เต็ม</span>
+            <span class="chip" style="text-align:center">10:30</span>
+            <span class="chip f" style="text-align:center">11:00</span>
+            <span class="chip" style="text-align:center">11:30</span>
+            <span class="chip" style="text-align:center">13:00</span>
+            <span class="chip d" style="text-align:center">13:30 เต็ม</span>
+          </div>
+          <div class="note">ไม่บังคับจอง · ช่วงที่เต็มเลือกไม่ได้</div>
+        </div>
+        <div class="foot"><div class="btn p">ยืนยัน มารับ 11:00</div></div>
+      </div>
+      <div class="cap"><span class="n">3</span><b>แจ้งมารับล่วงหน้า</b> เลือกรับเฉพาะชิ้นที่พร้อมหรือรอทั้งบิล แล้วเลือกช่วงเวลา → เข้ารายการเตรียมผ้าของร้าน</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
