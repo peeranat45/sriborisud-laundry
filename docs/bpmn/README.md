@@ -12,10 +12,28 @@
 | **W5** รอบโทรตอนเย็น | `W5-callround-as-is.bpmn` | `W5-callround-to-be.bpmn` |
 | **W6** ส่งมอบและชำระเงิน | `W6-handover-as-is.bpmn` | `W6-handover-to-be.bpmn` |
 
+**[TO-BE.md](TO-BE.md)** — To-Be ของทุกกระบวนการ (W0–W7) เขียนเป็นรายการขั้นตอน อ่านได้โดยไม่ต้องเปิดโปรแกรมวาดรูป
+
 **[PAIN-POINT-MAP.md](PAIN-POINT-MAP.md)** — ตารางเชื่อมทุก task ใน As-Is กับ pain point และ task ที่มาแทนใน To-Be
 
 > ไฟล์ `W4-enquiry-to-be.bpmn` เป็นไฟล์เดียวในชุดที่ **pool ฝั่งร้านว่างเปล่า**
 > เพราะ W4 ถูกตัดออกทั้งกระบวนการ · ลูกค้าดูสถานะเองโดยเจ้าของร้านไม่ต้องทำอะไร
+
+---
+
+## ไฟล์ draw.io · รวมทุกอย่างไว้ที่เดียว
+
+`IS-Laundry-Service.drawio` คือไฟล์ draw.io ของโครงงาน มี 5 หน้า
+
+| หน้า | เนื้อหา |
+|---|---|
+| BPMN | As-Is ทั้งหมด และ To-Be ฉบับร่างของ W0 · W1 (ของเดิม ไม่ได้แก้) |
+| Use case diagram | ของเดิม |
+| Page-4 | context diagram ของเดิม |
+| **BPMN To-Be** | To-Be ครบ W1–W6 และกระบวนการใหม่ W0 (ผูกบัญชี LINE) · W7 (สรุปยอดงานและค่าแรง) |
+| **Conceptual Architecture** | ภาพรวมทั้งระบบ · Client → Next.js บน Vercel → Supabase · LINE Platform |
+
+ใต้แต่ละรูปในหน้า BPMN To-Be มีกล่องสีชมพูบอกว่าอะไรเปลี่ยนจาก As-Is และอะไร**ยังไม่ยืนยันกับร้าน**
 
 ---
 
