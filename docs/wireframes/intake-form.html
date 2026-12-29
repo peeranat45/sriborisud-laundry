@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>รับผ้าเข้า · แบบฟอร์ม</title>
+<style>
+  :root{--bg:#e9eaec;--app:#f6f6f5;--card:#efefee;--w:#fff;--k:#1c1c1c;--g1:#5b5b5b;--g2:#9a9a9a;--g3:#d9d9d7;--p:#2b2b2b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);font:15px/1.45 "Noto Sans Thai","Sukhumvit Set","IBM Plex Sans Thai",system-ui,sans-serif;color:var(--k)}
+  .app{width:1440px;margin:40px auto;background:var(--app);display:flex;min-height:1180px;border-radius:6px;overflow:hidden}
+  /* sidebar */
+  aside{width:250px;padding:26px 20px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--g3)}
+  .logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;padding:0 8px 20px;border-bottom:1px solid var(--g3);margin-bottom:14px}
+  .logo i{width:34px;height:34px;border-radius:10px;background:var(--p);display:inline-block}
+  .grp{font-size:11px;letter-spacing:.06em;color:var(--g1);margin:14px 12px 6px}
+  .nav{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:999px;color:var(--g1)}
+  .nav b{width:18px;height:18px;border:1.6px solid currentColor;border-radius:5px;display:inline-block}
+  .nav.on{background:var(--p);color:#fff;font-weight:600}
+  .nav .n{margin-left:auto;font-size:12px;background:var(--g3);color:var(--k);border-radius:999px;padding:0 8px}
+  .help{margin-top:auto;background:var(--card);border-radius:16px;padding:16px;text-align:center}
+  .help b{display:block;font-size:16px}
+  .help .btn{margin-top:10px}
+  /* main */
+  main{flex:1;display:flex;flex-direction:column}
+  .top{display:flex;align-items:center;gap:16px;padding:22px 32px;border-bottom:1px solid var(--g3)}
+  .top h1{margin:0;font-size:26px;width:200px}
+  .search{flex:1;max-width:420px;background:var(--w);border:1px solid var(--g3);border-radius:999px;padding:11px 18px;color:var(--g2);display:flex;justify-content:space-between}
+  .icon{width:44px;height:44px;border-radius:50%;background:var(--w);border:1px solid var(--g3);display:flex;align-items:center;justify-content:center}
+  .user{margin-left:auto;display:flex;align-items:center;gap:10px;padding-left:18px;border-left:1px solid var(--g3)}
+  .av{width:44px;height:44px;border-radius:50%;background:var(--g3)}
+  .content{padding:24px 32px 32px;display:flex;flex-direction:column;gap:20px}
+  .ph{display:flex;align-items:center;gap:12px}
+  .ph .ic{width:42px;height:42px;border-radius:10px;background:var(--p)}
+  .ph h2{margin:0;font-size:21px}
+  .chip{display:inline-block;border:1px dashed var(--g2);color:var(--g1);border-radius:999px;padding:2px 10px;font-size:12px}
+  .chip.s{border-style:solid;border-color:var(--k);color:var(--k)}
+  .chip.f{background:var(--k);color:#fff;border-color:var(--k)}
+  .acts{margin-left:auto;background:var(--card);border-radius:999px;padding:5px;display:flex;gap:4px}
+  .btn{border-radius:999px;padding:11px 20px;text-align:center;font-weight:600;border:1px solid var(--g3);background:var(--w)}
+  .btn.p{background:var(--p);color:#fff;border-color:var(--p)}
+  .btn.g{background:transparent;border-color:transparent;color:var(--g1)}
+  .cols{display:grid;grid-template-columns:1fr 400px;gap:20px;align-items:start}
+  .card{background:var(--card);border-radius:22px;padding:24px 26px;display:flex;flex-direction:column;gap:14px}
+  .card h3{margin:0;font-size:18px}
+  .card .d{color:var(--g1);font-size:14px;margin-top:-10px}
+  .hr{height:1px;background:var(--g3)}
+  .row{display:grid;gap:14px}
+  .r2{grid-template-columns:1fr 1fr}
+  .r-item{grid-template-columns:1.6fr 150px 140px 30px;align-items:end}
+  .r-note{margin-top:10px}
+  .in{white-space:nowrap}
+  label{display:block;font-weight:600;font-size:14px;margin-bottom:7px}
+  .in{background:var(--w);border:1px solid var(--g3);border-radius:999px;padding:12px 18px;color:var(--g2);display:flex;justify-content:space-between;align-items:center;min-height:46px}
+  .in.v{color:var(--k)}
+  .in.ta{border-radius:18px;min-height:76px;align-items:flex-start}
+  .step{display:flex;align-items:center;justify-content:space-between;padding:6px}
+  .step b{color:var(--k)}
+  .step span{width:34px;height:34px;border-radius:50%;border:1px solid var(--g3);display:flex;align-items:center;justify-content:center;color:var(--k)}
+  .found{background:var(--w);border:1.5px solid var(--k);border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:12px}
+  .found .av{width:38px;height:38px}
+  .muted{color:var(--g1)} .sm{font-size:13px}
+  .item{background:var(--w);border-radius:18px;padding:14px 16px;border:1px solid var(--g3)}
+  .item .in{background:var(--app)}
+  .x{width:40px;height:46px;display:flex;align-items:center;justify-content:center;color:var(--g2);font-size:18px}
+  .add{border:1.5px dashed var(--g2);border-radius:18px;padding:14px;text-align:center;color:var(--g1);font-weight:600}
+  .hint{font-size:12px;color:var(--g1);border-left:3px solid var(--g3);padding-left:8px}
+  .seg{display:flex;background:var(--w);border:1px solid var(--g3);border-radius:999px;padding:4px}
+  .seg div{flex:1;text-align:center;padding:8px;border-radius:999px;color:var(--g1)}
+  .seg .on{background:var(--k);color:#fff;font-weight:600}
+  /* summary */
+  .sum{position:sticky;top:20px}
+  .line{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
+  .tot{display:flex;justify-content:space-between;align-items:baseline}
+  .tot b{font-size:30px}
+  .due{background:var(--w);border-radius:16px;padding:12px 16px;border:1px solid var(--g3)}
+  .note{font-size:12px;color:var(--g1)}
+  .ann{width:1440px;margin:0 auto 40px;font-size:13px;color:var(--g1);display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .ann b{color:var(--k)}
+  .num{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--k);color:#fff;font-size:11px;align-items:center;justify-content:center;margin-right:4px;vertical-align:1px}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo"><i></i>ศรีบริสุทธิ์</div>
+    <div class="grp">งานหน้าร้าน</div>
+    <div class="nav"><b></b>หน้าหลัก</div>
+    <div class="nav on"><b></b>รับผ้าเข้า</div>
+    <div class="nav"><b></b>บิล<span class="n">2 ร่าง</span></div>
+    <div class="nav"><b></b>เตรียมผ้าวันนี้<span class="n">—</span></div>
+    <div class="nav"><b></b>ส่งมอบ</div>
+    <div class="nav"><b></b>รายการโทร<span class="n">—</span></div>
+    <div class="grp">จัดการร้าน</div>
+    <div class="nav"><b></b>ลูกค้า</div>
+    <div class="nav"><b></b>ตู้และราว</div>
+    <div class="nav"><b></b>ประเภทผ้าและราคา</div>
+    <div class="nav"><b></b>พนักงาน</div>
+    <div class="nav"><b></b>ค่าแรง</div>
+    <div class="nav"><b></b>ตั้งค่า</div>
+    <div class="help"><b>บิลร่างค้าง 2 บิล</b><div class="sm muted">รอลูกค้ายืนยันบนจอ</div><div class="btn">เปิดรายการ →</div></div>
+  </aside>
+
+  <main>
+    <div class="top">
+      <h1>รับผ้าเข้า</h1>
+      <div class="search">ค้นบิล / ลูกค้า … <span>⌕</span></div>
+      <div class="icon">◔</div>
+      <div class="user"><div class="av"></div><div><b>เจ้าของร้าน</b><div class="sm muted">Front Office</div></div></div>
+    </div>
+
+    <div class="content">
+      <div class="ph">
+        <div class="ic"></div>
+        <h2>บิลร่างใหม่</h2><span class="chip">ยังไม่มีเลขบิล</span>
+        <div class="acts"><div class="btn g">บันทึกร่าง</div><div class="btn p">ให้ลูกค้าตรวจ →</div></div>
+      </div>
+
+      <div class="cols">
+        <div style="display:flex;flex-direction:column;gap:20px">
+
+          <!-- 1 customer -->
+          <div class="card">
+            <h3><span class="num">1</span>ลูกค้า</h3>
+            <div class="d">ค้นจากเบอร์หรือชื่อ · เบอร์ซ้ำจะใช้ลูกค้าเดิม ไม่สร้างใหม่</div>
+            <div class="row r2">
+              <div><label>เบอร์โทร หรือ ชื่อ</label><div class="in v">081-234-____<span>⌕</span></div></div>
+              <div><label>&nbsp;</label><div class="btn" style="padding:12px">+ ลูกค้าใหม่</div></div>
+            </div>
+            <div class="found">
+              <div class="av"></div>
+              <div style="flex:1"><b>คุณตัวอย่าง ใจดี</b><div class="sm muted">081-234-____ · บิลที่ยังเปิด 1 บิล · หมายเหตุ: ชอบรีดแข็ง</div></div>
+              <span class="chip s">ผูก LINE แล้ว</span><span class="sm muted" style="text-decoration:underline">เปลี่ยน</span>
+            </div>
+          </div>
+
+          <!-- 2 items -->
+          <div class="card">
+            <h3><span class="num">2</span>รายการผ้า</h3>
+            <div class="d">1 แถว = ผ้าประเภทเดียวกัน · ราคาดึงจากประเภทผ้า แก้รายชิ้นได้</div>
+
+            <div class="item">
+              <div class="row r-item">
+                <div><label>ประเภทผ้า</label><div class="in v">เสื้อเชิ้ต<span>⌄</span></div></div>
+                <div><label>จำนวน</label><div class="in step"><span>−</span><b>3</b><span>+</span></div></div>
+                <div><label>ราคา/ชิ้น</label><div class="in v">฿ —</div></div>
+                <div class="x">✕</div>
+              </div>
+              <div class="r-note"><label>หมายเหตุ</label><div class="in v">คราบที่ปก</div></div>
+            </div>
+            <div class="item">
+              <div class="row r-item">
+                <div><label>ประเภทผ้า</label><div class="in v">กางเกงสแล็ค<span>⌄</span></div></div>
+                <div><label>จำนวน</label><div class="in step"><span>−</span><b>2</b><span>+</span></div></div>
+                <div><label>ราคา/ชิ้น</label><div class="in v">฿ —</div></div>
+                <div class="x">✕</div>
+              </div>
+              <div class="r-note"><label>หมายเหตุ</label><div class="in">ไม่บังคับ</div></div>
+            </div>
+            <div class="item">
+              <div class="row r-item">
+                <div><label>ประเภทผ้า</label><div class="in v">สูท<span>⌄</span></div></div>
+                <div><label>จำนวน</label><div class="in step"><span>−</span><b>1</b><span>+</span></div></div>
+                <div><label>ราคา/ชิ้น</label><div class="in v">฿ —</div></div>
+                <div class="x">✕</div>
+              </div>
+              <div class="r-note"><label>หมายเหตุ</label><div class="in v">กระดุมหลวม 1 เม็ด</div></div>
+            </div>
+            <div class="add">+ เพิ่มรายการ <span class="sm muted">(Enter)</span></div>
+          </div>
+
+          <!-- 3 due date -->
+          <div class="card">
+            <h3><span class="num">3</span>วันนัดรับและหมายเหตุ</h3>
+            <div class="d">ระบบเสนอวันนัดจากวันทำงานของประเภทผ้าและวันหยุดร้าน · เจ้าของร้านเป็นคนยืนยัน</div>
+            <div class="row r2">
+              <div><label>วันนัดรับ (ระบบเสนอ)</label><div class="in v">__ / __ / ____<span>▦</span></div><div class="hint" style="margin-top:8px">เสนอจาก: สูท ใช้เวลานานสุด · ห้ามเลือกวันย้อนหลัง</div></div>
+              <div><label>ส่งใบรับของทาง</label><div class="seg"><div class="on">LINE</div><div>พิมพ์ใบรับสั้น</div></div><div class="hint" style="margin-top:8px">ลูกค้ายังไม่ผูก LINE → พิมพ์ใบรับสั้นพร้อม QR</div></div>
+            </div>
+            <div><label>หมายเหตุบิล</label><div class="in ta">เช่น ลูกค้าขอด่วน, ฝากของในกระเป๋า …</div></div>
+          </div>
+
+          <div class="row r2">
+            <div class="btn">ยกเลิกบิลร่าง</div>
+            <div class="btn p">ให้ลูกค้าตรวจ →</div>
+          </div>
+        </div>
+
+        <!-- summary -->
+        <div class="card sum">
+          <h3>สรุปบิล</h3>
+          <div class="d">สิ่งที่ลูกค้าจะเห็นบนจอยืนยัน</div>
+          <div class="found" style="border-width:1px;border-color:var(--g3)"><div class="av"></div><div><b>คุณตัวอย่าง ใจดี</b><div class="sm muted">081-234-____</div></div></div>
+          <div>
+            <div class="line"><span>เสื้อเชิ้ต × 3</span><span>฿ —</span></div>
+            <div class="line"><span>กางเกงสแล็ค × 2</span><span>฿ —</span></div>
+            <div class="line"><span>สูท × 1</span><span>฿ —</span></div>
+          </div>
+          <div class="hr"></div>
+          <div class="line"><span class="muted">จำนวน</span><b>6 ชิ้น</b></div>
+          <div class="tot"><span class="muted">ยอดรวม</span><b>฿ —</b></div>
+          <div class="note">ยอดคิดที่เซิร์ฟเวอร์ · เงินเก็บเป็นสตางค์</div>
+          <div class="due"><div class="sm muted">วันนัดรับ</div><b style="font-size:20px">__ / __ / ____</b></div>
+          <div class="due sm"><b>เงื่อนไขร้าน 4 ข้อ</b><div class="muted">แสดงบนจอยืนยัน · ลูกค้ากดยอมรับพร้อมบิล</div></div>
+          <div class="btn p" style="padding:14px">ให้ลูกค้าตรวจ →</div>
+          <div class="note" style="text-align:center">จอจะเปลี่ยนเป็นโหมดลูกค้า (ตัวอักษรใหญ่ ไม่มีเมนู)</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="ann">
+  <div><span class="num">1</span><b>ฟอร์มแบ่งเป็นการ์ด</b> ลูกค้า → รายการผ้า → วันนัด ทำจากบนลงล่างตามลำดับงานจริง แทนตารางยาวแถวเดียว</div>
+  <div><span class="num">2</span><b>รายการผ้าเป็นการ์ดย่อย</b> ช่องกรอกใหญ่ ปุ่ม −/+ สำหรับจำนวน กดง่ายกว่าพิมพ์ · Enter เพิ่มแถวใหม่</div>
+  <div><span class="num">3</span><b>แผงสรุปด้านขวาค้างไว้</b> เห็นยอดและวันนัดตลอดขณะกรอก · ตรงกับสิ่งที่ลูกค้าจะเห็นบนจอยืนยัน</div>
+</div>
+</body>
+</html>
