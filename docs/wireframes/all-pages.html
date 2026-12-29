@@ -1,0 +1,336 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>ศรีบริสุทธิ์ · Wireframe ทุกหน้า</title>
+<style>
+  :root{--k:#111;--g1:#444;--g2:#888;--g3:#bbb;--g4:#e6e6e6;--g5:#f4f4f4;--w:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fafafa;color:var(--k);font:14px/1.45 "Sukhumvit Set","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif}
+  header{padding:28px 40px 8px}
+  h1{margin:0;font-size:24px}
+  .sub{color:var(--g1);margin-top:4px}
+  section{padding:18px 40px 34px;border-top:1px solid var(--g4)}
+  h2{font-size:18px;margin:6px 0 2px}
+  .meta{color:var(--g1);font-size:13px;margin-bottom:16px}
+  .row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+  .step{display:flex;flex-direction:column;gap:8px}
+  .cap{font-size:13px;color:var(--g1);max-width:300px}
+  .cap b{color:var(--k)}
+  .n{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--k);color:#fff;text-align:center;font-size:12px;line-height:20px;margin-right:6px}
+
+  /* phone frame */
+  .phone{width:300px;height:600px;border:2px solid var(--k);border-radius:28px;background:var(--w);overflow:hidden;display:flex;flex-direction:column;position:relative}
+  .notch{height:22px;display:flex;justify-content:center;align-items:center}
+  .notch i{width:70px;height:6px;border-radius:3px;background:var(--g3)}
+  .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1.5px solid var(--k);font-weight:600}
+  .bar .x{margin-left:auto;font-weight:400;color:var(--g2);font-size:12px}
+  .body{flex:1;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+  .foot{padding:10px 12px;border-top:1.5px solid var(--k);display:flex;gap:8px}
+
+  /* desktop frame */
+  .desk{width:900px;height:560px;border:2px solid var(--k);border-radius:8px;background:var(--w);display:flex;flex-direction:column;overflow:hidden}
+  .chrome{height:26px;border-bottom:1.5px solid var(--k);display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--g5)}
+  .chrome i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--g1)}
+  .chrome span{margin-left:12px;font-size:11px;color:var(--g1);border:1px solid var(--g3);padding:1px 10px;border-radius:4px;background:#fff}
+  .dwrap{flex:1;display:flex;overflow:hidden}
+  .side{width:150px;border-right:1.5px solid var(--k);padding:12px 10px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+  .side .logo{font-weight:700;margin-bottom:8px}
+  .side div.on{background:var(--k);color:#fff;border-radius:4px;padding:4px 8px}
+  .side div.it{padding:4px 8px;color:var(--g1)}
+  .main{flex:1;padding:14px 16px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+
+  /* primitives */
+  .box{border:1.5px solid var(--k);border-radius:8px;padding:10px}
+  .soft{border:1.5px dashed var(--g2);border-radius:8px;padding:10px;color:var(--g1)}
+  .btn{border:1.5px solid var(--k);border-radius:8px;padding:9px 12px;text-align:center;font-weight:600;flex:1}
+  .btn.p{background:var(--k);color:#fff}
+  .btn.s{flex:0 0 auto}
+  .in{border:1.5px solid var(--k);border-radius:6px;padding:7px 9px;color:var(--g2);background:#fff}
+  .lbl{font-size:11px;color:var(--g1);margin-bottom:2px}
+  .chip{display:inline-block;border:1.5px solid var(--k);border-radius:999px;padding:1px 9px;font-size:12px;white-space:nowrap}
+  .chip.f{background:var(--k);color:#fff}
+  .chip.d{border-style:dashed;color:var(--g1);border-color:var(--g2)}
+  .muted{color:var(--g1)}
+  .sm{font-size:12px}
+  .big{font-size:20px;font-weight:700}
+  .flex{display:flex;align-items:center;gap:8px}
+  .between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .line{height:8px;border-radius:4px;background:var(--g4)}
+  .img{border:1.5px solid var(--g2);border-radius:6px;background:
+       linear-gradient(to top right,transparent calc(50% - .75px),var(--g3) 50%,transparent calc(50% + .75px)),
+       linear-gradient(to bottom right,transparent calc(50% - .75px),var(--g3) 50%,transparent calc(50% + .75px));}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{border-bottom:1px solid var(--g3);padding:6px 6px;text-align:left}
+  th{font-size:11px;color:var(--g1);font-weight:600;border-bottom:1.5px solid var(--k)}
+  .r{text-align:right}
+  .note{font-size:11px;color:var(--g1);border-left:3px solid var(--g3);padding-left:6px}
+  .opt{border:1.5px solid var(--g3);border-radius:8px;padding:9px 10px;display:flex;align-items:center;gap:8px;color:var(--g1)}
+  .opt.on{border:2.5px solid var(--k);color:var(--k);font-weight:600}
+  .opt .rad{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--g2)}
+  .opt.on .rad{border:4px solid var(--k)}
+  .cam{flex:1;background:var(--g1);border-radius:10px;position:relative;display:flex;align-items:center;justify-content:center}
+  .cam .tgt{width:170px;height:170px;border:3px solid #fff;border-radius:14px;opacity:.9}
+  .cam .t{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#fff;font-size:12px}
+  .full{position:absolute;inset:0;background:var(--k);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px}
+  .full .ok{width:86px;height:86px;border-radius:50%;border:4px solid #fff;display:flex;align-items:center;justify-content:center;font-size:44px}
+  .pin{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .pin div{border:1.5px solid var(--k);border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:18px}
+  .dots{display:flex;gap:10px;justify-content:center}
+  .dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--k)}
+  .dots i.f{background:var(--k)}
+  .tl{display:flex;flex-direction:column;gap:0}
+  .tl .s{display:flex;gap:8px;align-items:flex-start;font-size:12px;padding-bottom:6px}
+  .tl .s i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--k);margin-top:4px;flex:0 0 auto}
+  .tl .s.f i{background:var(--k)}
+  .tl .s.d{color:var(--g2)} .tl .s.d i{border-color:var(--g3)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--g1);margin-top:10px}
+
+  .desk{width:960px;height:600px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .kpi{border:1.5px solid var(--k);border-radius:8px;padding:10px}
+  .kpi b{font-size:22px;display:block}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .id{font:600 11px ui-monospace,monospace;background:var(--k);color:#fff;padding:1px 6px;border-radius:4px;margin-right:6px}
+  .toc{columns:3;font-size:13px;color:var(--g1);margin-top:10px}
+  .toc div{break-inside:avoid;padding:1px 0}
+  .qr{width:110px;height:110px;border:1.5px solid var(--k);background:
+      repeating-linear-gradient(90deg,#111 0 6px,#fff 6px 12px),repeating-linear-gradient(0deg,#111 0 6px,#fff 6px 12px);
+      background-blend-mode:difference;opacity:.85}
+  .bc{height:34px;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 4px,#111 4px 5px,#fff 5px 8px)}
+  .sw{width:34px;height:18px;border:1.5px solid var(--k);border-radius:9px;position:relative}
+  .sw::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--k);top:1.5px;right:2px}
+  .sw.off::after{left:2px;right:auto;background:var(--g3)}
+  .station{border:1.5px solid var(--k);border-radius:10px;padding:14px 10px;text-align:center;font-weight:600}
+</style></head><body>
+<header><h1>ศรีบริสุทธิ์ ซักแห้ง · Wireframe ทุกหน้า</h1>
+<div class="sub">ขาวดำ · low-fidelity · ตาม SYSTEM-SPEC §8 (ไม่รวม F13 ที่ตัดออก และ /dev/qr) · ข้อมูลเป็นตัวอย่าง ราคา/จำนวนแสดง “—”</div>
+<div class="legend"><span><span class="chip f">ดำ</span> ปุ่มหลัก / สถานะปัจจุบัน</span><span><span class="chip">ขอบดำ</span> ปุ่มรอง / ช่องกรอก</span><span><span class="chip d">เส้นประ</span> ยังไม่ถึง / เลือกไม่ได้</span></div>
+<div class="toc"><div><b>Front Office</b></div><div>FO-01 · เข้าระบบ</div><div>FO-02 · ลืมรหัสผ่าน</div><div>FO-03 · หน้าหลัก</div><div>FO-04 · ลูกค้า</div><div>FO-05 · รายละเอียดลูกค้า</div><div>FO-06 · รับผ้าเข้า (บิลร่าง)</div><div>FO-07 · โหมดลูกค้า (ยืนยันบิล)</div><div>FO-08 · รายการบิล</div><div>FO-09 · รายละเอียดบิล</div><div>FO-10 · พิมพ์ป้ายผ้า</div><div>FO-11 · ส่งมอบ · ค้นบิล</div><div>FO-12 · ส่งมอบและรับเงิน</div><div>FO-13 · เตรียมผ้าวันนี้</div><div>FO-14 · รายการโทร</div><div>FO-15 · ตู้และราว</div><div>FO-16 · พิมพ์ป้ายช่อง</div><div>FO-17 · ประเภทผ้าและราคา</div><div>FO-18 · พนักงาน</div><div>FO-19 · รายละเอียดพนักงาน</div><div>FO-20 · ยอดงานและค่าแรง</div><div>FO-21 · ตั้งค่าร้าน</div><div><b>Back Office</b></div><div>BO-01 · ผูกเครื่อง</div><div>BO-02 · ปลดล็อก</div><div>BO-03 · เลือกสถานี</div><div>BO-04 · สแกนตามสถานี (ตาก)</div><div>BO-05 · ผลการสแกน</div><div>BO-06 · สแกนไม่สำเร็จ</div><div>BO-07 · รายการน่าจะแห้ง</div><div>BO-08 · ยอดของฉัน</div><div><b>Customer App (LINE LIFF)</b></div><div>CU-01 · ลงทะเบียน</div><div>CU-02 · ผูก LINE ผ่านบิล</div><div>CU-03 · บิลของฉัน</div><div>CU-04 · รายละเอียดบิล</div><div>CU-05 · แจ้งมารับผ้า</div><div>CU-06 · บัญชีของฉัน</div></div></header><section><h2>Front Office</h2><div class="meta">เจ้าของร้าน · คอมพิวเตอร์ที่เคาน์เตอร์ · 21 หน้า</div><div class="row"><div class="step"><div class="desk"><div class="chrome"><i></i><i></i><i></i><span>/login</span></div><div class="dwrap"><div class="main">
+<div style="margin:auto;width:340px;display:flex;flex-direction:column;gap:12px">
+  <div style="text-align:center"><div class="img" style="width:60px;height:60px;margin:0 auto 6px;border-radius:50%"></div>
+  <div class="big">ศรีบริสุทธิ์ ซักแห้ง</div><div class="sm muted">Front Office · สำหรับเจ้าของร้าน</div></div>
+  <div style=""><div class="lbl">ชื่อผู้ใช้</div><div class="in">username</div></div><div style=""><div class="lbl">รหัสผ่าน</div><div class="in">••••••••</div></div>
+  <div class="between sm"><span class="flex"><span class="opt" style="padding:0;border:none"><span class="rad"></span></span>จำเครื่องนี้</span><u>ลืมรหัสผ่าน?</u></div>
+  <div class="btn p">เข้าสู่ระบบ</div>
+  <div class="note">ผิดหลายครั้ง ล็อกชั่วคราว</div>
+</div></div></div></div><div class="cap"><span class="id">FO-01</span><b>เข้าระบบ</b> <code class="sm">/login</code><br>ชื่อผู้ใช้ + รหัสผ่าน · F01</div></div><div class="step"><div class="desk"><div class="chrome"><i></i><i></i><i></i><span>/forgot-password</span></div><div class="dwrap"><div class="main">
+<div style="margin:auto;width:620px;display:flex;flex-direction:column;gap:14px">
+  <div class="big">ตั้งรหัสผ่านใหม่</div>
+  <div class="tabs"><span class="chip f">1 ชื่อผู้ใช้</span><span class="chip">2 รหัส OTP</span><span class="chip d">3 รหัสใหม่</span></div>
+  <div class="grid3">
+    <div class="box"><div style=""><div class="lbl">ชื่อผู้ใช้</div><div class="in">username</div></div><div class="btn p" style="margin-top:8px">ส่ง OTP</div></div>
+    <div class="box"><div class="lbl">OTP 6 หลัก (SMS ถึงเบอร์ ***-***-1234)</div>
+      <div class="flex"><div class="in" style="width:26px;padding:6px 0;text-align:center">_</div><div class="in" style="width:26px;padding:6px 0;text-align:center">_</div><div class="in" style="width:26px;padding:6px 0;text-align:center">_</div><div class="in" style="width:26px;padding:6px 0;text-align:center">_</div><div class="in" style="width:26px;padding:6px 0;text-align:center">_</div><div class="in" style="width:26px;padding:6px 0;text-align:center">_</div></div>
+      <div class="sm muted" style="margin-top:6px">ส่งใหม่ได้ใน 0:45</div></div>
+    <div class="box" style="opacity:.55"><div style=""><div class="lbl">รหัสใหม่</div><div class="in">••••</div></div><div style="margin-top:6px"><div class="lbl">ยืนยันรหัสใหม่</div><div class="in">••••</div></div></div>
+  </div>
+  <u class="sm">‹ กลับไปหน้าเข้าระบบ</u>
+</div></div></div></div><div class="cap"><span class="id">FO-02</span><b>ลืมรหัสผ่าน</b> <code class="sm">/forgot-password</code><br>3 ขั้นในหน้าเดียว · F01</div></div><div class="step"><div class="desk"><div class="chrome"><i></i><i></i><i></i><span>/</span></div><div class="dwrap"><div class="side"><div class="logo">ศรีบริสุทธิ์</div><div class="on">หน้าหลัก</div><div class="it">รับผ้าเข้า</div><div class="it">บิล</div><div class="it">เตรียมผ้าวันนี้</div><div class="it">ส่งมอบ</div><div class="it">รายการโทร</div><div class="it">ลูกค้า</div><div class="it">ตู้และราว</div><div class="it">ประเภทผ้า</div><div class="it">พนักงาน</div><div class="it">ค่าแรง</div><div class="it">ตั้งค่า</div><div class="it" style="margin-top:auto">ออกจากระบบ</div></div><div class="main">
+<div class="between"><div class="big">วันนี้ · วันพุธ __/__</div><div class="flex"><div class="btn s">ค้นบิล / ลูกค้า ⌘K</div><div class="btn p s">+ รับผ้าเข้า</div></div></div>
+<div class="grid4">
+  <div class="kpi"><span class="sm muted">รับเข้าวันนี้</span><b>— บิล</b><span class="sm muted">— ชิ้น</span></div>
+  <div class="kpi"><span class="sm muted">ครบกำหนดวันนี้</span><b>— บิล</b><span class="sm muted">พร้อมแล้ว — · ยังไม่พร้อม —</span></div>
+  <div class="kpi"><span class="sm muted">ลูกค้าแจ้งมารับ</span><b>— ราย</b><span class="sm muted">เตรียมแล้ว — / —</span></div>
+  <div class="kpi"><span class="sm muted">รับเงินวันนี้</span><b>฿ —</b><span class="sm muted">— บิล</span></div>
+</div>
+<div class="grid3" style="flex:1">
+  <div class="box"><div class="between"><b>ต้องทำ</b><span class="sm muted">กดเพื่อไป</span></div>
+    <div class="between sm" style="margin-top:6px">บิลรอลูกค้ายืนยัน<span class="chip">—</span></div>
+    <div class="between sm">ต้องโทรแจ้ง<span class="chip">—</span></div>
+    <div class="between sm">ป้ายรอพิมพ์ใหม่<span class="chip">—</span></div>
+    <div class="between sm">เกิน 30 วัน<span class="chip">—</span></div></div>
+  <div class="box"><b>ผ้าในแต่ละขั้น</b>
+    <div class="between sm" style="margin-top:4px"><span style="width:70px">รับเข้า</span><div class="line" style="flex:1;background:linear-gradient(90deg,#111 40%,#e6e6e6 40%)"></div><span>—</span></div><div class="between sm" style="margin-top:4px"><span style="width:70px">กำลังซัก</span><div class="line" style="flex:1;background:linear-gradient(90deg,#111 25%,#e6e6e6 25%)"></div><span>—</span></div><div class="between sm" style="margin-top:4px"><span style="width:70px">ตาก</span><div class="line" style="flex:1;background:linear-gradient(90deg,#111 30%,#e6e6e6 30%)"></div><span>—</span></div><div class="between sm" style="margin-top:4px"><span style="width:70px">รอรีด</span><div class="line" style="flex:1;background:linear-gradient(90deg,#111 55%,#e6e6e6 55%)"></div><span>—</span></div><div class="between sm" style="margin-top:4px"><span style="width:70px">รอเก็บ</span><div class="line" style="flex:1;background:linear-gradient(90deg,#111 15%,#e6e6e6 15%)"></div><span>—</span></div><div class="between sm" style="margin-top:4px"><span style="width:70px">พร้อมรับ</span><div class="line" style="flex:1;background:linear-gradient(90deg,#111 70%,#e6e6e6 70%)"></div><span>—</span></div></div>
+  <div class="box"><b>ลูกค้าจะมารับ (ตามเวลา)</b>
+    <div class="between sm" style="margin-top:6px"><span>10:30 · บิล ____</span><span class="chip f">เตรียมแล้ว</span></div><div class="between sm" style="margin-top:6px"><span>11:00 · บิล ____</span><span class="chip ">ยังไม่เตรียม</span></div><div class="between sm" style="margin-top:6px"><span>13:00 · บิล ____</span><span class="chip ">ยังไม่เตรียม</span></div><div class="between sm" style="margin-top:6px"><span>13:30 · บิล ____</span><span class="chip d">ผ้าไม่ครบ</span></div></div>
+</div></div></div></div><div class="cap"><span class="id">FO-03</span><b>หน้าหลัก</b> <code class="sm">/</code><br>งานที่ต้องทำวันนี้ในหน้าเดียว · F21</div></div><div class="step"><div class="desk"><div class="chrome"><i></i><i></i><i></i><span>/customers</span></div><div class="dwrap"><div class="side"><div class="logo">ศรีบริสุทธิ์</div><div class="it">หน้าหลัก</div><div class="it">รับผ้าเข้า</div><div class="it">บิล</div><div class="it">เตรียมผ้าวันนี้</div><div class="it">ส่งมอบ</div><div class="it">รายการโทร</div><div class="on">ลูกค้า</div><div class="it">ตู้และราว</div><div class="it">ประเภทผ้า</div><div class="it">พนักงาน</div><div class="it">ค่าแรง</div><div class="it">ตั้งค่า</div><div class="it" style="margin-top:auto">ออกจากระบบ</div></div><div class="main">
+<div class="between"><div class="big">ลูกค้า</div><div class="btn p s">+ เพิ่มลูกค้า</div></div>
+<div class="in" style="color:#111">🔍 พิมพ์เบอร์หรือชื่อ · ระบบเลือกวิธีค้นเอง</div>
+<table><tr><th>ชื่อ</th><th>เบอร์</th><th>LINE</th><th>บิลที่ยังเปิด</th><th>มาล่าสุด</th><th></th></tr><tr><td>คุณตัวอย่าง ก</td><td>08x-xxx-1234</td><td><span class="chip">ผูกแล้ว</span></td><td>1</td><td>__/__</td><td>›</td></tr><tr><td>คุณตัวอย่าง ข</td><td>09x-xxx-5678</td><td><span class="chip d">ยังไม่ผูก</span></td><td>0</td><td>__/__</td><td>›</td></tr><tr><td>คุณตัวอย่าง ค</td><td>—</td><td><span class="chip">ผูกแล้ว</span></td><td>2</td><td>__/__</td><td>›</td></tr></table>
+<div class="box" style="width:420px;margin-left:auto">
+  <b>เพิ่มลูกค้าใหม่</b><div class="grid2" style="margin-top:6px"><div style=""><div class="lbl">ชื่อ</div><div class="in"></div></div><div style=""><div class="lbl">เบอร์</div><div class="in"></div></div></div><div style="margin-top:6px"><div class="lbl">หมายเหตุ</div><div class="in"></div></div>
+  <div class="note" style="margin-top:6px">เบอร์ซ้ำ → แสดงลูกค้าเดิมแทน ไม่สร้างใหม่</div></div>
+</div></div></div><div class="cap"><span class="id">FO-04</span><b>ลูกค้า</b> <code class="sm">/customers</code><br>ช่องค้นเดียว · ฟอร์มเพิ่ม · F03</div></div><div class="step"><div class="desk"><div class="chrome"><i></i><i></i><i></i><span>/customers/[id]</span></div><div class="dwrap"><div class="side"><div class="logo">ศรีบริสุทธิ์</div><div class="it">หน้าหลัก</div><div class="it">รับผ้าเข้า</div><div class="it">บิล</div><div class="it">เตรียมผ้าวันนี้</div><div class="it">ส่งมอบ</div><div class="it">รายการโทร</div><div class="on">ลูกค้า</div><div class="it">ตู้และราว</div><div class="it">ประเภทผ้า</div><div class="it">พนักงาน</div><div class="it">ค่าแรง</div><div class="it">ตั้งค่า</div><div class="it" style="margin-top:auto">ออกจากระบบ</div></div><div class="main">
+<div class="between"><div class="big">‹ คุณตัวอย่าง ก</div><div class="flex"><div class="btn s">แก้ไข</div><div class="btn s">รวมลูกค้าซ้ำ</div><div class="btn p s">+ รับผ้าเข้า</div></div></div>
+<div class="grid3">
+  <div class="box"><div class="lbl">ข้อมูล</div><b>08x-xxx-1234</b><div class="sm muted">หมายเหตุ: ชอบรีดแข็ง</div><div class="sm muted">ลูกค้าตั้งแต่ __/__/____</div></div>
+  <div class="box"><div class="lbl">LINE</div><div class="flex"><div class="img" style="width:28px;height:28px;border-radius:50%"></div><b>ชื่อใน LINE</b></div><div class="sm muted">ผูกเมื่อ __/__ · ยืนยันเบอร์แล้ว</div></div>
+  <div class="box"><div class="lbl">สรุป</div><div class="between sm">บิลทั้งหมด<b>—</b></div><div class="between sm">ยอดค้างชำระ<b>฿ —</b></div></div>
+</div>
+<b>บิลทั้งหมด</b>
+<table><tr><th>เลขบิล</th><th>วันที่รับ</th><th>ชิ้น</th><th>วันนัด</th><th>สถานะ</th><th>ยอด</th></tr><tr><td>____</td><td>__/__</td><td>6</td><td>__/__</td><td><span class="chip">กำลังทำ</span></td><td>฿ —</td></tr><tr><td>____</td><td>__/__</td><td>4</td><td>__/__</td><td><span class="chip f">พร้อมรับ</span></td><td>฿ —</td></tr><tr><td>____</td><td>__/__</td><td>3</td><td>__/__</td><td><span class="chip d">ปิดแล้ว</span></td><td>฿ —</td></tr></table>
+</div></div></div><div class="cap"><span class="id">FO-05</span><b>รายละเอียดลูกค้า</b> <code class="sm">/customers/[id]</code><br>ข้อมูล · LINE ที่ผูก · บิลทั้งหมด · F03</div></div><div class="step"><div class="desk"><div class="chrome"><i></i><i></i><i></i><span>/intake</span></div><div class="dwrap"><div class="side"><div class="logo">ศรีบริสุทธิ์</div><div class="it">หน้าหลัก</div><div class="on">รับผ้าเข้า</div><div class="it">บิล</div><div class="it">เตรียมผ้าวันนี้</div><div class="it">ส่งมอบ</div><div class="it">รายการโทร</div><div class="it">ลูกค้า</div><div class="it">ตู้และราว</div><div class="it">ประเภทผ้า</div><div class="it">พนักงาน</div><div class="it">ค่าแรง</div><div class="it">ตั้งค่า</div><div class="it" style="margin-top:auto">ออกจากระบบ</div></div><div class="main">
+<div class="between"><div class="big">รับผ้าเข้า · บิลร่าง</div><span class="chip d">ยังไม่มีเลขบิล</span></div>
+<div class="flex" style="align-items:flex-end"><div style="flex:1"><div class="lbl">เบอร์โทรลูกค้า</div><div class="in">08x-xxx-xxxx</div></div>
+  <div class="box" style="flex:2;padding:7px 10px"><div class="between"><b>คุณตัวอย่าง ก</b><span class="chip">ผูก LINE แล้ว</span></div><div class="sm muted">บิลที่ยังเปิด 1 บิล</div></div>
+  <div class="btn s">+ ลูกค้าใหม่</div></div>
+<table><tr><th>#</th><th>ประเภทผ้า</th><th>จำนวน</th><th>ราคา/ชิ้น</th><th>หมายเหตุ</th><th>รวม</th><th></th></tr><tr><td>1</td><td><div class="in" style="padding:3px 7px;color:#111">เสื้อเชิ้ต ▾</div></td><td>3</td><td>—</td><td>คราบที่ปก</td><td>—</td><td>✕</td></tr><tr><td>2</td><td><div class="in" style="padding:3px 7px;color:#111">กางเกงสแล็ค ▾</div></td><td>2</td><td>—</td><td>—</td><td>—</td><td>✕</td></tr><tr><td></td><td><span class="muted">+ เพิ่มแถว (Enter)</span></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<div class="flex" style="margin-top:auto;align-items:stretch">
+  <div class="box" style="flex:1"><div class="lbl">วันนัดรับ (ระบบเสนอ)</div><div class="between"><b>__ / __ / ____</b><span class="sm muted">แก้ได้ ✎</span></div>
+    <div class="note" style="margin-top:4px">คิดจากวันทำงานของประเภทผ้า + วันหยุดร้าน</div></div>
+  <div class="box" style="flex:1"><div class="between"><span class="muted">จำนวน</span><b>5 ชิ้น</b></div><div class="between"><span class="muted">ยอดรวม</span><span class="big">฿ —</span></div></div>
+  <div style="display:flex;flex-direction:column;gap:8px;width:190px"><div class="btn p">ให้ลูกค้าตรวจ →</div><div class="btn">บันทึกร่าง</div></div>
+</div></div></div></div><div class="cap"><span class="id">FO-06</span><b>รับผ้าเข้า (บิลร่าง)</b> <code class="sm">/intake</code><br>ระบบคิดยอดและเสนอวันนัด · F07 F19</div></div><div class="step"><div class="desk"><div class="chrome"><i></i><i></i><i></i><span>/intake/[billId]/confirm · โหมดลูกค้า</span></div><div class="dwrap"><div class="main">
+<div style="padding:8px 18px;display:flex;flex-direction:column;gap:12px;flex:1;font-size:16px">
+<div class="between"><div class="big"><span style="font-size:26px">กรุณาตรวจรายการผ้าของคุณ</span></div><span class="sm muted">🔒 ปุ่มเจ้าของร้าน</span></div>
+<div class="flex" style="align-items:stretch;gap:16px;flex:1">
+  <div class="box" style="flex:1.4"><table><tr><th>รายการ</th><th>จำนวน</th><th>ราคา</th></tr><tr><td>เสื้อเชิ้ต · คราบที่ปก</td><td>3</td><td>—</td></tr><tr><td>กางเกงสแล็ค</td><td>2</td><td>—</td></tr></table>
+    <div class="between" style="margin-top:10px"><b>ยอดรวม</b><span style="font-size:28px;font-weight:700">฿ —</span></div>
+    <div class="between"><b>วันนัดรับ</b><span style="font-size:20px;font-weight:700">__ / __ / ____</span></div></div>
+  <div class="box" style="flex:1;font-size:13px"><b>เงื่อนไขของร้าน</b><ol style="padding-left:18px;margin:6px 0">
+    <li>เกิน 30 วันและต้องซักใหม่ คิด 2 เท่า</li><li>ใบรับหายต้องรีบแจ้ง</li><li>ชดใช้ไม่เกิน 8 เท่าค่าซัก</li><li>ไม่มารับใน 1 เดือน ร้านไม่รับผิดชอบ</li></ol></div>
+</div>
+<div class="flex" style="gap:16px"><div class="btn" style="padding:16px;font-size:18px">ขอแก้ไข</div><div class="btn p" style="padding:16px;font-size:20px;flex:1.6">✓ ยืนยันรายการ</div></div>
+</div></div></div></div><div class="cap"><span class="id">FO-07</span><b>โหมดลูกค้า (ยืนยันบิล)</b> <code class="sm">/intake/[billId]/confirm</code><br>หันจอให้ลูกค้า · ไม่มีเมนู · F08</div></div><div class="step"><div class="desk"><div class="chrome"><i></i><i></i><i></i><span>/bills</span></div><div class="dwrap"><div class="side"><div class="logo">ศรีบริสุทธิ์</div><div class="it">หน้าหลัก</div><div class="it">รับผ้าเข้า</div><div class="on">บิล</div><div class="it">เตรียมผ้าวันนี้</div><div class="it">ส่งมอบ</div><div class="it">รายการโทร</div><div class="it">ลูกค้า</div><div class="it">ตู้และราว</div><div class="it">ประเภทผ้า</div><div class="it">พนักงาน</div><div class="it">ค่าแรง</div><div class="it">ตั้งค่า</div><div class="it" style="margin-top:auto">ออกจากระบบ</div></div><div class="main">
+<div class="between"><div class="big">บิล</div></div>
+<div class="flex"><div class="in" style="flex:1">🔍 เลขบิล / เบอร์ / ชื่อ</div><div class="in">วันที่ __/__ – __/__ ▾</div></div>
+<div class="tabs"><span class="chip f">ทั้งหมด</span><span class="chip">รอยืนยัน</span><span class="chip">กำลังทำ</span><span class="chip">พร้อมรับ</span><span class="chip">รับบางส่วน</span><span class="chip">ปิดแล้ว</span><span class="chip">เกิน 30 วัน</span></div>
+<table><tr><th>เลขบิล</th><th>ลูกค้า</th><th>รับเข้า</th><th>วันนัด</th><th>ชิ้น (พร้อม/ทั้งหมด)</th><th>สถานะ</th><th>ยอด</th><th></th></tr><tr><td>____</td><td>คุณ ก</td><td>__/__</td><td>__/__</td><td>3/6</td><td><span class="chip">กำลังทำ</span></td><td>฿ —</td><td>›</td></tr><tr><td>____</td><td>คุณ ข</td><td>__/__</td><td>__/__</td><td>4/4</td><td><span class="chip f">พร้อมรับ</span></td><td>฿ —</td><td>›</td></tr><tr><td>(ร่าง)</td><td>คุณ ค</td><td>__/__</td><td>__/__</td><td>0/2</td><td><span class="chip d">รอยืนยัน</span></td><td>฿ —</td><td>›</td></tr><tr><td>____</td><td>คุณ ง</td><td>__/__</td><td>__/__</td><td>5/5</td><td><span class="chip f">พร้อมรับ · เกิน 30 วัน</span></td><td>฿ —</td><td>›</td></tr></table>
+<div class="sm muted" style="margin-top:auto">หน้า 1 / — · ‹ ›</div></div></div></div><div class="cap"><span class="id">FO-08</span><b>รายการบิล</b> <code class="sm">/bills</code><br>กรองตามสถานะ วันที่ · ค้นเลขบิล · F09</div></div><div class="step"><div class="desk"><div class="chrome"><i></i><i></i><i></i><span>/bills/[id]</span></div><div class="dwrap"><div class="side"><div class="logo">ศรีบริสุทธิ์</div><div class="it">หน้าหลัก</div><div class="it">รับผ้าเข้า</div><div class="on">บิล</div><div class="it">เตรียมผ้าวันนี้</div><div class="it">ส่งมอบ</div><div class="it">รายการโทร</div><div class="it">ลูกค้า</div><div class="it">ตู้และราว</div><div class="it">ประเภทผ้า</div><div class="it">พนักงาน</div><div class="it">ค่าแรง</div><div class="it">ตั้งค่า</div><div class="it" style="margin-top:auto">ออกจากระบบ</div></div><div class="main">
+<div class="between"><div class="big">‹ บิล ____ · คุณ ก</div><div class="flex"><div class="btn s">ส่งใบรับของซ้ำ</div><div class="btn s">พิมพ์ป้าย</div><div class="btn p s">ส่งมอบ</div></div></div>
+<div class="flex sm"><span class="chip">กำลังทำ</span><span class="muted">รับเข้า __/__ · นัด __/__ · ฿ — · ยืนยันบนจอ __/__ 10:12</span></div>
+<div class="flex" style="align-items:stretch;flex:1">
+  <div style="flex:1.5"><table><tr><th>ชิ้น</th><th>ประเภท</th><th>สถานะ</th><th>ตำแหน่ง</th><th>อัปเดต</th></tr><tr><td>01</td><td>เสื้อเชิ้ต</td><td><span class="chip f">พร้อมรับ</span></td><td>C-02-05</td><td>__:__</td></tr><tr><td>02</td><td>เสื้อเชิ้ต</td><td><span class="chip f">พร้อมรับ</span></td><td>C-02-05</td><td>__:__</td></tr><tr><td>03</td><td>เสื้อเชิ้ต</td><td><span class="chip">รอรีด</span></td><td>—</td><td>__:__</td></tr><tr><td>04</td><td>กางเกง</td><td><span class="chip">ตาก</span></td><td>R-03</td><td>__:__</td></tr><tr><td>05</td><td>กางเกง</td><td><span class="chip">กำลังซัก</span></td><td>—</td><td>__:__</td></tr></table></div>
+  <div class="box" style="flex:1"><b>ประวัติ</b><div class="tl" style="margin-top:6px">
+    <div class="s f"><i></i>__:__ ชิ้น 01 → พร้อมรับ · สมหญิง</div>
+    <div class="s f"><i></i>__:__ ชิ้น 04 → ตาก · สมชาย</div>
+    <div class="s f"><i></i>__:__ ส่งใบรับของเข้า LINE</div>
+    <div class="s f"><i></i>__:__ ลูกค้ายืนยันบนจอ</div>
+    <div class="s f"><i></i>__:__ สร้างบิลร่าง</div></div>
+    <div class="note" style="margin-top:6px">ประวัติแก้ไม่ได้ · แก้ = เพิ่มรายการใหม่</div></div>
+</div></div></div></div><div class="cap"><span class="id">FO-09</span><b>รายละเอียดบิล</b> <code class="sm">/bills/[id]</code><br>รายชิ้น สถานะ ตำแหน่ง · ประวัติสแกน · F09</div></div><div class="step"><div class="desk"><div class="chrome"><i></i><i></i><i></i><span>/bills/[id]/labels</span></div><div class="dwrap"><div class="side"><div class="logo">ศรีบริสุทธิ์</div><div class="it">หน้าหลัก</div><div class="it">รับผ้าเข้า</div><div class="on">บิล</div><div class="it">เตรียมผ้าวันนี้</div><div class="it">ส่งมอบ</div><div class="it">รายการโทร</div><div class="it">ลูกค้า</div><div class="it">ตู้และราว</div><div class="it">ประเภทผ้า</div><div class="it">พนักงาน</div><div class="it">ค่าแรง</div><div class="it">ตั้งค่า</div><div class="it" style="margin-top:auto">ออกจากระบบ</div></div><div class="main">
+<div class="between"><div class="big">พิมพ์ป้ายผ้า · บิล ____</div><div class="flex"><div class="btn s">พิมพ์ใบรับสั้น + QR</div><div class="btn p s">พิมพ์ทั้งหมด (5)</div></div></div>
+<div class="tabs"><span class="chip f">ทุกชิ้น</span><span class="chip">เฉพาะที่ขอพิมพ์ใหม่ (1)</span></div>
+<div class="grid4"><div class="box" style="padding:8px"><div class="bc"></div><div class="between sm" style="margin-top:4px"><b>____-01</b><span>1/5</span></div><div class="sm muted">เชิ้ต · นัด __/__</div></div><div class="box" style="padding:8px"><div class="bc"></div><div class="between sm" style="margin-top:4px"><b>____-02</b><span>2/5</span></div><div class="sm muted">เชิ้ต · นัด __/__</div></div><div class="box" style="padding:8px"><div class="bc"></div><div class="between sm" style="margin-top:4px"><b>____-03</b><span>3/5</span></div><div class="sm muted">เชิ้ต · นัด __/__</div></div><div class="box" style="padding:8px"><div class="bc"></div><div class="between sm" style="margin-top:4px"><b>____-04</b><span>4/5</span></div><div class="sm muted">กางเกง · นัด __/__</div></div><div class="box" style="padding:8px"><div class="bc"></div><div class="between sm" style="margin-top:4px"><b>____-05</b><span>5/5</span></div><div class="sm muted">กางเกง · นัด __/__</div></div></div>
+<div class="note">ป้ายละ 1 ชิ้น · บาร์โค้ด + เลขบิล + วันนัด · ไม่มีชื่อลูกค้า</div></div></div></div><div class="cap"><span class="id">FO-10</span><b>พิมพ์ป้ายผ้า</b> <code class="sm">/bills/[id]/labels</code><br>พร้อมพิมพ์ · F09</div></div><div class="step"><div class="desk"><div class="chrome"><i></i><i></i><i></i><span>/pickup</span></div><div class="dwrap"><div class="side"><div class="logo">ศรีบริสุทธิ์</div><div class="it">หน้าหลัก</div><div class="it">รับผ้าเข้า</div><div class="it">บิล</div><div class="it">เตรียมผ้าวันนี้</div><div class="on">ส่งมอบ</div><div class="it">รายการโทร</div><div class="it">ลูกค้า</div><div class="it">ตู้และราว</div><div class="it">ประเภทผ้า</div><div class="it">พนักงาน</div><div class="it">ค่าแรง</div><div class="it">ตั้งค่า</div><div class="it" style="margin-top:auto">ออกจากระบบ</div></div><div class="main">
+<div class="between"><div class="big">ส่งมอบผ้า</div></div>
+<div class="in" style="color:#111;padding:12px">🔍 เลขบิล / เบอร์ / ชื่อ · หรือสแกน QR ใบรับของ</div>
+<b>ลูกค้าที่แจ้งมาวันนี้</b>
+<table><tr><th>เวลา</th><th>ลูกค้า</th><th>บิล</th><th>ชิ้น</th><th>เตรียม</th><th></th></tr><tr><td>10:30</td><td>คุณ ก</td><td>____</td><td>4/6 พร้อม</td><td><span class="chip f">เตรียมแล้ว</span></td><td>เปิด ›</td></tr><tr><td>11:00</td><td>คุณ ข</td><td>____</td><td>4/4 พร้อม</td><td><span class="chip">ยังไม่เตรียม</span></td><td>เปิด ›</td></tr><tr><td>13:30</td><td>คุณ ง</td><td>____</td><td>5/5 พร้อม</td><td><span class="chip d">เลยเวลา</span></td><td>เปิด ›</td></tr></table>
+<div class="note">ลูกค้าที่ไม่ได้แจ้ง (walk-in) ค้นจากช่องด้านบนได้ตามเดิม</div></div></div></div><div class="cap"><span class="id">FO-11</span><b>ส่งมอบ · ค้นบิล</b> <code class="sm">/pickup</code><br>เลือกจากรายการวันนี้ หรือค้น · F17</div></div><div class="step"><div class="desk"><div class="chrome"><i></i><i></i><i></i><span>/pickup/[billId]</span></div><div class="dwrap"><div class="side"><div class="logo">ศรีบริสุทธิ์</div><div class="it">หน้าหลัก</div><div class="it">รับผ้าเข้า</div><div class="it">บิล</div><div class="it">เตรียมผ้าวันนี้</div><div class="on">ส่งมอบ</div><div class="it">รายการโทร</div><div class="it">ลูกค้า</div><div class="it">ตู้และราว</div><div class="it">ประเภทผ้า</div><div class="it">พนักงาน</div><div class="it">ค่าแรง</div><div class="it">ตั้งค่า</div><div class="it" style="margin-top:auto">ออกจากระบบ</div></div><div class="main">
+<div class="between"><div class="big">‹ ส่งมอบ · บิล ____ · คุณ ก</div><span class="chip">มารับ 10:30</span></div>
+<div class="flex" style="align-items:stretch;flex:1">
+  <div style="flex:1.5"><table><tr><th>รับ</th><th>ชิ้น</th><th>ประเภท</th><th>สถานะ</th><th>ช่องที่เก็บ</th><th>ราคา</th></tr><tr><td>☑</td><td>01</td><td>เชิ้ต</td><td><span class="chip f">พร้อมรับ</span></td><td><b>C-02-05</b></td><td>—</td></tr><tr><td>☑</td><td>02</td><td>เชิ้ต</td><td><span class="chip f">พร้อมรับ</span></td><td><b>C-02-05</b></td><td>—</td></tr><tr><td>☑</td><td>04</td><td>กางเกง</td><td><span class="chip f">พร้อมรับ</span></td><td><b>C-01-11</b></td><td>—</td></tr><tr><td><span class="muted">☐</span></td><td>05</td><td>กางเกง</td><td><span class="chip d">กำลังทำ</span></td><td>—</td><td>—</td></tr></table>
+    <div class="note" style="margin-top:6px">ชิ้นที่ยังไม่พร้อมเลือกไม่ได้ · บิลยังเปิดพร้อมยอดค้าง</div></div>
+  <div class="box" style="flex:1;display:flex;flex-direction:column;gap:8px">
+    <div class="between"><span class="muted">รับวันนี้ 3 ชิ้น</span><span class="big">฿ —</span></div>
+    <div class="tabs"><span class="chip f">โอน PromptPay</span><span class="chip">เงินสด</span></div>
+    <div class="qr" style="margin:4px auto"></div><div class="sm muted" style="text-align:center">QR พร้อมยอด</div>
+    <div class="btn p" style="margin-top:auto">ตรวจเงินแล้ว · ยืนยันรับ</div></div>
+</div></div></div></div><div class="cap"><span class="id">FO-12</span><b>ส่งมอบและรับเงิน</b> <code class="sm">/pickup/[billId]</code><br>เลือกชิ้นที่รับ · ยอด · QR · F17</div></div><div class="step"><div class="desk"><div class="chrome"><i></i><i></i><i></i><span>/prep</span></div><div class="dwrap"><div class="side"><div class="logo">ศรีบริสุทธิ์</div><div class="it">หน้าหลัก</div><div class="it">รับผ้าเข้า</div><div class="it">บิล</div><div class="on">เตรียมผ้าวันนี้</div><div class="it">ส่งมอบ</div><div class="it">รายการโทร</div><div class="it">ลูกค้า</div><div class="it">ตู้และราว</div><div class="it">ประเภทผ้า</div><div class="it">พนักงาน</div><div class="it">ค่าแรง</div><div class="it">ตั้งค่า</div><div class="it" style="margin-top:auto">ออกจากระบบ</div></div><div class="main">
+<div class="between"><div class="big">เตรียมผ้าวันนี้</div><div class="btn p s">+ บันทึกแทนลูกค้าที่โทรมา</div></div>
+<div class="tabs"><span class="chip f">วันนี้ (—)</span><span class="chip">พรุ่งนี้ (—)</span></div>
+<div class="box" style="padding:8px 10px"><div class="between"><div class="flex"><b>10:30</b><span>คุณ ก · บิล ____</span><span class="chip d sm">LINE</span></div>
+<div class="flex"><span class="sm muted">4/6 พร้อม · รับเฉพาะที่พร้อม</span><span class="chip f">เตรียมแล้ว ✓</span></div></div>
+<div class="sm muted" style="margin-top:3px">ช่องที่เก็บ: C-02-05 (2) · C-01-11 (1)</div></div><div class="box" style="padding:8px 10px"><div class="between"><div class="flex"><b>11:00</b><span>คุณ ข · บิล ____</span><span class="chip d sm">โทร</span></div>
+<div class="flex"><span class="sm muted">4/4 พร้อม</span><span class="chip ">กด เตรียมแล้ว</span></div></div>
+<div class="sm muted" style="margin-top:3px">ช่องที่เก็บ: C-03-02 (4)</div></div><div class="box" style="padding:8px 10px"><div class="between"><div class="flex"><b>13:00</b><span>คุณ จ · บิล ____</span><span class="chip d sm">แชท</span></div>
+<div class="flex"><span class="sm muted">2/2 พร้อม</span><span class="chip ">กด เตรียมแล้ว</span></div></div>
+<div class="sm muted" style="margin-top:3px">ช่องที่เก็บ: C-01-07 (2)</div></div><div class="box" style="padding:8px 10px"><div class="between"><div class="flex"><b>13:30</b><span>คุณ ง · บิล ____</span><span class="chip d sm">LINE</span></div>
+<div class="flex"><span class="sm muted">5/5 พร้อม</span><span class="chip d">เลยเวลา</span></div></div>
+<div class="sm muted" style="margin-top:3px">ช่องที่เก็บ: C-02-09 (5)</div></div>
+<div class="note">ช่วง 30 นาที · จองแล้ว / สูงสุดต่อช่วงใช้ตัดสินใจให้ walk-in รอหรือไม่</div></div></div></div><div class="cap"><span class="id">FO-13</span><b>เตรียมผ้าวันนี้</b> <code class="sm">/prep</code><br>เรียงตามเวลาที่ลูกค้าจะมา · F23</div></div><div class="step"><div class="desk"><div class="chrome"><i></i><i></i><i></i><span>/calls</span></div><div class="dwrap"><div class="side"><div class="logo">ศรีบริสุทธิ์</div><div class="it">หน้าหลัก</div><div class="it">รับผ้าเข้า</div><div class="it">บิล</div><div class="it">เตรียมผ้าวันนี้</div><div class="it">ส่งมอบ</div><div class="on">รายการโทร</div><div class="it">ลูกค้า</div><div class="it">ตู้และราว</div><div class="it">ประเภทผ้า</div><div class="it">พนักงาน</div><div class="it">ค่าแรง</div><div class="it">ตั้งค่า</div><div class="it" style="margin-top:auto">ออกจากระบบ</div></div><div class="main">
+<div class="between"><div class="big">ต้องโทรแจ้งลูกค้า</div><span class="sm muted">ลูกค้าที่ไม่ได้ผูก LINE</span></div>
+<div class="tabs"><span class="chip f">ผ้าพร้อมรับ (—)</span><span class="chip">ค้างรับ (—)</span><span class="chip">ใกล้ 30 วัน (—)</span></div>
+<table><tr><th>ลูกค้า</th><th>เบอร์</th><th>บิล</th><th>พร้อมตั้งแต่</th><th>ค้าง</th><th>โทรล่าสุด</th><th>บันทึกผล</th></tr><tr><td>คุณ ข</td><td>09x-xxx-5678</td><td>____</td><td>__/__</td><td>3 วัน</td><td>—</td><td><span class="chip">รับสาย</span> <span class="chip">ไม่รับ</span> <span class="chip">นัดวันแล้ว</span></td></tr><tr><td>คุณ ฉ</td><td>08x-xxx-0000</td><td>____</td><td>__/__</td><td>12 วัน</td><td>__/__ ไม่รับ</td><td><span class="chip">รับสาย</span> <span class="chip">ไม่รับ</span> <span class="chip">นัดวันแล้ว</span></td></tr><tr><td>คุณ ช</td><td>06x-xxx-1111</td><td>____</td><td>__/__</td><td>27 วัน</td><td><b>ใกล้ 30 วัน</b></td><td><span class="chip">รับสาย</span> <span class="chip">ไม่รับ</span> <span class="chip">นัดวันแล้ว</span></td></tr></table>
+<div class="box sm" style="width:420px"><b>นัดวันแล้ว →</b> เลือกวัน/ช่วงเวลา → เข้า “เตรียมผ้าวันนี้”</div></div></div></div><div class="cap"><span class="id">FO-14</span><b>รายการโทร</b> <code class="sm">/calls</code><br>บันทึกผลการโทร · F15 F23</div></div><div class="step"><div class="desk"><div class="chrome"><i></i><i></i><i></i><span>/storage</span></div><div class="dwrap"><div class="side"><div class="logo">ศรีบริสุทธิ์</div><div class="it">หน้าหลัก</div><div class="it">รับผ้าเข้า</div><div class="it">บิล</div><div class="it">เตรียมผ้าวันนี้</div><div class="it">ส่งมอบ</div><div class="it">รายการโทร</div><div class="it">ลูกค้า</div><div class="on">ตู้และราว</div><div class="it">ประเภทผ้า</div><div class="it">พนักงาน</div><div class="it">ค่าแรง</div><div class="it">ตั้งค่า</div><div class="it" style="margin-top:auto">ออกจากระบบ</div></div><div class="main">
+<div class="between"><div class="big">ตู้และราว</div><div class="btn p s">+ เพิ่ม</div></div>
+<div class="tabs"><span class="chip f">ตู้รอซัก (A)</span><span class="chip">ราวตาก (R)</span><span class="chip">ตู้ผ้าเสร็จ (C)</span></div>
+<div class="grid3"><div class="box"><div class="between"><b>C-01</b><span class="chip ">ใช้งาน</span></div><div class="sm muted">20 ช่อง · มีผ้า 12</div><div class="line" style="margin:6px 0;background:linear-gradient(90deg,#111 60%,#e6e6e6 60%)"></div><div class="flex sm"><u>พิมพ์ป้ายช่อง</u><u>ปิดใช้งาน</u></div></div><div class="box"><div class="between"><b>C-02</b><span class="chip ">ใช้งาน</span></div><div class="sm muted">20 ช่อง · มีผ้า 18</div><div class="line" style="margin:6px 0;background:linear-gradient(90deg,#111 90%,#e6e6e6 90%)"></div><div class="flex sm"><u>พิมพ์ป้ายช่อง</u><u>ปิดใช้งาน</u></div></div><div class="box"><div class="between"><b>C-03</b><span class="chip ">ใช้งาน</span></div><div class="sm muted">20 ช่อง · มีผ้า 3</div><div class="line" style="margin:6px 0;background:linear-gradient(90deg,#111 15%,#e6e6e6 15%)"></div><div class="flex sm"><u>พิมพ์ป้ายช่อง</u><u>ปิดใช้งาน</u></div></div><div class="box"><div class="between"><b>C-04</b><span class="chip d">ปิด</span></div><div class="sm muted">20 ช่อง · มีผ้า 0</div><div class="line" style="margin:6px 0;background:linear-gradient(90deg,#111 0%,#e6e6e6 0%)"></div><div class="flex sm"><u>พิมพ์ป้ายช่อง</u><u>ปิดใช้งาน</u></div></div></div>
+<div class="box" style="width:400px"><b>เพิ่มตู้ใหม่</b><div class="grid2" style="margin-top:6px"><div style=""><div class="lbl">ประเภท</div><div class="in">ตู้ผ้าเสร็จ ▾</div></div><div style=""><div class="lbl">จำนวนช่อง</div><div class="in">20</div></div></div><div class="note" style="margin-top:6px">ได้เลขถัดไป C-05 อัตโนมัติ · ปิดได้เมื่อไม่มีผ้า</div></div></div></div></div><div class="cap"><span class="id">FO-15</span><b>ตู้และราว</b> <code class="sm">/storage</code><br>3 ประเภท · เลขรันอัตโนมัติ · F10</div></div><div class="step"><div class="desk"><div class="chrome"><i></i><i></i><i></i><span>/storage/[id]/labels</span></div><div class="dwrap"><div class="side"><div class="logo">ศรีบริสุทธิ์</div><div class="it">หน้าหลัก</div><div class="it">รับผ้าเข้า</div><div class="it">บิล</div><div class="it">เตรียมผ้าวันนี้</div><div class="it">ส่งมอบ</div><div class="it">รายการโทร</div><div class="it">ลูกค้า</div><div class="on">ตู้และราว</div><div class="it">ประเภทผ้า</div><div class="it">พนักงาน</div><div class="it">ค่าแรง</div><div class="it">ตั้งค่า</div><div class="it" style="margin-top:auto">ออกจากระบบ</div></div><div class="main">
+<div class="between"><div class="big">พิมพ์ป้ายช่อง · ตู้ C-01</div><div class="btn p s">พิมพ์ 20 ป้าย</div></div>
+<div class="grid4"><div class="box" style="padding:8px"><div class="bc"></div><b class="sm">C-01-01</b></div><div class="box" style="padding:8px"><div class="bc"></div><b class="sm">C-01-02</b></div><div class="box" style="padding:8px"><div class="bc"></div><b class="sm">C-01-03</b></div><div class="box" style="padding:8px"><div class="bc"></div><b class="sm">C-01-04</b></div><div class="box" style="padding:8px"><div class="bc"></div><b class="sm">C-01-05</b></div><div class="box" style="padding:8px"><div class="bc"></div><b class="sm">C-01-06</b></div><div class="box" style="padding:8px"><div class="bc"></div><b class="sm">C-01-07</b></div><div class="box" style="padding:8px"><div class="bc"></div><b class="sm">C-01-08</b></div><div class="box" style="padding:8px"><div class="bc"></div><b class="sm">C-01-09</b></div><div class="box" style="padding:8px"><div class="bc"></div><b class="sm">C-01-10</b></div><div class="box" style="padding:8px"><div class="bc"></div><b class="sm">C-01-11</b></div><div class="box" style="padding:8px"><div class="bc"></div><b class="sm">C-01-12</b></div></div>
+<div class="sm muted">… ถึง C-01-20</div></div></div></div><div class="cap"><span class="id">FO-16</span><b>พิมพ์ป้ายช่อง</b> <code class="sm">/storage/[id]/labels</code><br>บาร์โค้ดทุกช่อง · F10</div></div><div class="step"><div class="desk"><div class="chrome"><i></i><i></i><i></i><span>/catalog</span></div><div class="dwrap"><div class="side"><div class="logo">ศรีบริสุทธิ์</div><div class="it">หน้าหลัก</div><div class="it">รับผ้าเข้า</div><div class="it">บิล</div><div class="it">เตรียมผ้าวันนี้</div><div class="it">ส่งมอบ</div><div class="it">รายการโทร</div><div class="it">ลูกค้า</div><div class="it">ตู้และราว</div><div class="on">ประเภทผ้า</div><div class="it">พนักงาน</div><div class="it">ค่าแรง</div><div class="it">ตั้งค่า</div><div class="it" style="margin-top:auto">ออกจากระบบ</div></div><div class="main">
+<div class="between"><div class="big">ประเภทผ้าและราคา</div><div class="btn p s">+ เพิ่มประเภท</div></div>
+<table><tr><th>ประเภท</th><th>ราคาตั้งต้น</th><th>เวลาตาก (นาที)</th><th>วันทำงาน</th><th>ใช้งาน</th><th></th></tr><tr><td>เสื้อเชิ้ต</td><td>—</td><td>—</td><td>—</td><td><span class="sw"></span></td><td>แก้ ✎</td></tr><tr><td>กางเกงสแล็ค</td><td>—</td><td>—</td><td>—</td><td><span class="sw"></span></td><td>แก้ ✎</td></tr><tr><td>สูท</td><td>—</td><td>—</td><td>—</td><td><span class="sw"></span></td><td>แก้ ✎</td></tr><tr><td>ผ้าม่าน</td><td>—</td><td>—</td><td>—</td><td><span class="sw off"></span></td><td>แก้ ✎</td></tr></table>
+<div class="note">ราคาว่างทั้งหมด รอร้านให้ข้อมูลจริง · แก้ราคาต้องกรอกรหัสผ่านซ้ำ · ราคาถูกล็อกที่ชิ้นผ้าตอนรับเข้า</div></div></div></div><div class="cap"><span class="id">FO-17</span><b>ประเภทผ้าและราคา</b> <code class="sm">/catalog</code><br>ราคา เวลาตาก วันทำงาน · F06</div></div><div class="step"><div class="desk"><div class="chrome"><i></i><i></i><i></i><span>/staff</span></div><div class="dwrap"><div class="side"><div class="logo">ศรีบริสุทธิ์</div><div class="it">หน้าหลัก</div><div class="it">รับผ้าเข้า</div><div class="it">บิล</div><div class="it">เตรียมผ้าวันนี้</div><div class="it">ส่งมอบ</div><div class="it">รายการโทร</div><div class="it">ลูกค้า</div><div class="it">ตู้และราว</div><div class="it">ประเภทผ้า</div><div class="on">พนักงาน</div><div class="it">ค่าแรง</div><div class="it">ตั้งค่า</div><div class="it" style="margin-top:auto">ออกจากระบบ</div></div><div class="main">
+<div class="between"><div class="big">พนักงาน</div><div class="btn p s">+ เพิ่มพนักงาน</div></div>
+<table><tr><th>ชื่อ</th><th>บทบาท</th><th>เครื่อง</th><th>ใช้ล่าสุด</th><th>สถานะ</th><th></th></tr><tr><td>สมชาย</td><td>ช่างซัก</td><td>มือถือ 2</td><td>__:__</td><td><span class="chip">ใช้งาน</span></td><td>›</td></tr><tr><td>สมหญิง</td><td>ช่างรีด</td><td>มือถือ 3</td><td>__:__</td><td><span class="chip">ใช้งาน</span></td><td>›</td></tr><tr><td>สมศรี</td><td>ผู้ช่วย</td><td>—</td><td>—</td><td><span class="chip d">ยังไม่ผูกเครื่อง</span></td><td>›</td></tr><tr><td>สมปอง</td><td>ช่างซัก</td><td>มือถือ 4</td><td>__/__</td><td><span class="chip f">ล็อก (PIN ผิด)</span></td><td>›</td></tr></table>
+<div class="note">ต้องกรอกรหัสผ่านเจ้าของร้านซ้ำก่อนแก้ข้อมูลพนักงาน</div></div></div></div><div class="cap"><span class="id">FO-18</span><b>พนักงาน</b> <code class="sm">/staff</code><br>รายชื่อ บทบาท เครื่อง สถานะล็อก · F02</div></div><div class="step"><div class="desk"><div class="chrome"><i></i><i></i><i></i><span>/staff/[id]</span></div><div class="dwrap"><div class="side"><div class="logo">ศรีบริสุทธิ์</div><div class="it">หน้าหลัก</div><div class="it">รับผ้าเข้า</div><div class="it">บิล</div><div class="it">เตรียมผ้าวันนี้</div><div class="it">ส่งมอบ</div><div class="it">รายการโทร</div><div class="it">ลูกค้า</div><div class="it">ตู้และราว</div><div class="it">ประเภทผ้า</div><div class="on">พนักงาน</div><div class="it">ค่าแรง</div><div class="it">ตั้งค่า</div><div class="it" style="margin-top:auto">ออกจากระบบ</div></div><div class="main">
+<div class="between"><div class="big">‹ สมชาย · ช่างซัก</div><div class="btn s">ปิดใช้งาน</div></div>
+<div class="grid3">
+  <div class="box"><div style=""><div class="lbl">ชื่อ</div><div class="in">สมชาย</div></div><div style="margin-top:6px"><div class="lbl">บทบาท</div><div class="in">ช่างซัก ▾</div></div><div class="btn" style="margin-top:8px">บันทึก</div></div>
+  <div class="box"><b>PIN</b><div class="sm muted">ตั้งล่าสุด __/__</div><div class="btn" style="margin-top:8px">ตั้ง PIN ใหม่</div><div class="btn" style="margin-top:6px">ปลดล็อก</div></div>
+  <div class="box" style="text-align:center"><b>ผูกเครื่อง</b><div class="qr" style="margin:8px auto"></div><div class="sm muted">ให้พนักงานสแกนด้วยเครื่องของร้าน · หมดอายุใน 4:59</div></div>
+</div>
+<table><tr><th>เครื่อง</th><th>ผูกเมื่อ</th><th>ใช้ล่าสุด</th><th></th></tr><tr><td>มือถือ 2</td><td>__/__</td><td>__:__</td><td><u>ยกเลิกเครื่อง</u></td></tr><tr><td>(สำรอง) มือถือ 9</td><td>__/__</td><td>หมดอายุ __:__</td><td><u>ยกเลิก</u></td></tr></table></div></div></div><div class="cap"><span class="id">FO-19</span><b>รายละเอียดพนักงาน</b> <code class="sm">/staff/[id]</code><br>PIN · ผูกเครื่องด้วย QR · F02</div></div><div class="step"><div class="desk"><div class="chrome"><i></i><i></i><i></i><span>/payroll</span></div><div class="dwrap"><div class="side"><div class="logo">ศรีบริสุทธิ์</div><div class="it">หน้าหลัก</div><div class="it">รับผ้าเข้า</div><div class="it">บิล</div><div class="it">เตรียมผ้าวันนี้</div><div class="it">ส่งมอบ</div><div class="it">รายการโทร</div><div class="it">ลูกค้า</div><div class="it">ตู้และราว</div><div class="it">ประเภทผ้า</div><div class="it">พนักงาน</div><div class="on">ค่าแรง</div><div class="it">ตั้งค่า</div><div class="it" style="margin-top:auto">ออกจากระบบ</div></div><div class="main">
+<div class="between"><div class="big">ยอดงานและค่าแรง</div><div class="flex"><div class="in">งวด __/__ – __/__ ▾</div><div class="btn p s">ปิดงวด 🔒</div></div></div>
+<table><tr><th>พนักงาน</th><th>ซัก</th><th>ตาก</th><th>รีด</th><th>เก็บ</th><th>ปรับ</th><th>รวมชิ้น</th><th>ค่าแรง</th></tr><tr><td>สมชาย</td><td>—</td><td>—</td><td>—</td><td>—</td><td>+2</td><td>—</td><td>฿ —</td></tr><tr><td>สมหญิง</td><td>—</td><td>—</td><td>—</td><td>—</td><td>0</td><td>—</td><td>฿ —</td></tr><tr><td>สมศรี</td><td>—</td><td>—</td><td>—</td><td>—</td><td>−1</td><td>—</td><td>฿ —</td></tr><tr><td><b>รวม</b></td><td>—</td><td>—</td><td>—</td><td>—</td><td></td><td><b>—</b></td><td><b>฿ —</b></td></tr></table>
+<div class="box" style="width:460px"><b>ปรับยอด</b><div class="grid3" style="margin-top:6px"><div style=""><div class="lbl">พนักงาน</div><div class="in">▾</div></div><div style=""><div class="lbl">ขั้น</div><div class="in">▾</div></div><div style=""><div class="lbl">จำนวน</div><div class="in">±</div></div></div><div style="margin-top:6px"><div class="lbl">เหตุผล (บังคับ)</div><div class="in"></div></div><div class="note" style="margin-top:6px">เพิ่มรายการแก้ ไม่ลบของเดิม · จ่ายเงินนอกระบบ</div></div></div></div></div><div class="cap"><span class="id">FO-20</span><b>ยอดงานและค่าแรง</b> <code class="sm">/payroll</code><br>คน × ขั้น · ปรับพร้อมเหตุผล · F18</div></div><div class="step"><div class="desk"><div class="chrome"><i></i><i></i><i></i><span>/settings</span></div><div class="dwrap"><div class="side"><div class="logo">ศรีบริสุทธิ์</div><div class="it">หน้าหลัก</div><div class="it">รับผ้าเข้า</div><div class="it">บิล</div><div class="it">เตรียมผ้าวันนี้</div><div class="it">ส่งมอบ</div><div class="it">รายการโทร</div><div class="it">ลูกค้า</div><div class="it">ตู้และราว</div><div class="it">ประเภทผ้า</div><div class="it">พนักงาน</div><div class="it">ค่าแรง</div><div class="on">ตั้งค่า</div><div class="it" style="margin-top:auto">ออกจากระบบ</div></div><div class="main">
+<div class="between"><div class="big">ตั้งค่าร้าน</div><span class="sm muted">แก้ล่าสุดโดย เจ้าของร้าน __/__</span></div>
+<div class="flex" style="align-items:stretch;flex:1">
+  <div style="width:170px;display:flex;flex-direction:column;gap:4px" class="sm">
+    <div class="opt on" style="padding:6px 8px">วันนัดรับ</div><div class="opt" style="padding:6px 8px">วันหยุดร้าน</div><div class="opt" style="padding:6px 8px">ช่วงเวลามารับ</div>
+    <div class="opt" style="padding:6px 8px">การเตือน</div><div class="opt" style="padding:6px 8px">เงื่อนไขร้าน</div><div class="opt" style="padding:6px 8px">PromptPay</div>
+    <div class="opt" style="padding:6px 8px">OTP / SMS</div><div class="opt" style="padding:6px 8px">ล็อกเครื่อง</div></div>
+  <div class="box" style="flex:1;display:flex;flex-direction:column;gap:10px">
+    <b>วันนัดรับ</b>
+    <div class="grid2"><div style=""><div class="lbl">วันทำงานตั้งต้น (ถ้าประเภทผ้าไม่ได้ตั้ง)</div><div class="in">— วัน</div></div><div style=""><div class="lbl">รับผ้าหลังเวลานี้ นับเป็นวันถัดไป</div><div class="in">__:__</div></div></div>
+    <div class="between"><span>เลื่อนวันนัดตามจำนวนงานค้าง</span><span class="sw off"></span></div>
+    <div class="between"><span>ข้ามวันหยุดร้านอัตโนมัติ</span><span class="sw"></span></div>
+    <div class="flex" style="margin-top:auto;justify-content:flex-end"><div class="btn s">ยกเลิก</div><div class="btn p s">บันทึก</div></div></div>
+</div></div></div></div><div class="cap"><span class="id">FO-21</span><b>ตั้งค่าร้าน</b> <code class="sm">/settings</code><br>แบ่งหมวด · บันทึกว่าใครแก้ · F19 F20</div></div></div></section><section><h2>Back Office</h2><div class="meta">ผู้ช่วย · ช่างซัก · ช่างรีด · มือถือของร้าน · ไม่แสดงชื่อและเบอร์ลูกค้า (PDPA) · 8 จอ</div><div class="row"><div class="step"><div class="phone"><div class="notch"><i></i></div><div class="bar">ผูกเครื่องนี้<span class="x"></span></div><div class="body">
+<div class="sm muted">ทำครั้งเดียวต่อเครื่อง · ให้เจ้าของร้านเปิด QR ที่หน้าพนักงาน</div>
+<div class="cam"><div class="tgt"></div><div class="t">ส่อง QR จากจอเจ้าของร้าน</div></div>
+<div class="note">QR หมดอายุใน 5 นาที</div></div><div class="foot"><div class="btn">ยกเลิก</div></div></div><div class="cap"><span class="id">BO-01</span><b>ผูกเครื่อง</b> <code class="sm">/scan/pair</code><br>สแกน QR จากจอเจ้าของร้าน · F02</div></div><div class="step"><div class="phone"><div class="notch"><i></i></div><div class="bar">Back Office<span class="x">มือถือ 2</span></div><div class="body">
+<div style="text-align:center;margin-top:10px"><div class="img" style="width:64px;height:64px;border-radius:50%;margin:0 auto"></div><b>สมชาย (ช่างซัก)</b><div class="sm muted">เครื่องนี้ผูกกับคุณ</div></div>
+<div style="text-align:center" class="muted">ใส่ PIN</div><div class="dots"><i class="f"></i><i class="f"></i><i></i><i></i></div>
+<div class="pin" style="padding:0 26px"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div style="border:none"></div><div>0</div><div style="border:none;font-size:13px">ลบ</div></div></div></div><div class="cap"><span class="id">BO-02</span><b>ปลดล็อก</b> <code class="sm">/scan/unlock</code><br>ชื่อเจ้าของเครื่อง + แป้น PIN · F02</div></div><div class="step"><div class="phone"><div class="notch"><i></i></div><div class="bar">สวัสดี สมชาย<span class="x">มือถือ 2</span></div><div class="body">
+<div class="grid2">
+<div class="station">ซัก<div class="sm muted">คิว —</div></div><div class="station">ตาก<div class="sm muted">คิว —</div></div>
+<div class="station">ตรวจแห้ง<div class="sm muted">น่าจะแห้ง —</div></div><div class="station">รีด<div class="sm muted">คิว —</div></div>
+<div class="station">เก็บเข้าตู้<div class="sm muted">คิว —</div></div><div class="station" style="border-style:dashed">ขอพิมพ์ป้ายใหม่</div></div>
+<div class="box between"><span>ยอดของฉันวันนี้</span><b>— ชิ้น ›</b></div></div><div class="foot"><div class="btn">ล็อกเครื่อง</div></div></div><div class="cap"><span class="id">BO-03</span><b>เลือกสถานี</b> <code class="sm">/scan</code><br>ซัก ตาก ตรวจแห้ง รีด เก็บ · F11</div></div><div class="step"><div class="phone"><div class="notch"><i></i></div><div class="bar">‹ สถานี: ตาก<span class="x">วันนี้ —</span></div><div class="body">
+<div class="box sm" style="padding:6px 10px"><div class="between"><span>① สแกนราว</span><b>R-03 ✓</b></div><div class="between"><span>② สแกนผ้าที่แขวน</span><b>4 ชิ้น</b></div></div>
+<div class="cam" style="flex:0 0 220px"><div class="tgt" style="width:130px;height:130px"></div><div class="t">สแกนผ้าชิ้นต่อไป</div></div>
+<div class="lbl">คิว (เรียงตามวันนัด)</div>
+<div class="between sm"><span>____-03 เชิ้ต · นัด __/__</span><span class="muted">จาก A-01-04</span></div>
+<div class="between sm"><span>____-01 สแล็ค · นัด __/__</span><span class="muted">จาก A-01-07</span></div>
+<div class="between sm"><span>____-02 สูท · นัด __/__</span><span class="muted">จาก A-02-01</span></div></div><div class="foot"><div class="btn">ย้อนกลับล่าสุด</div><div class="btn p">จบราวนี้</div></div></div><div class="cap"><span class="id">BO-04</span><b>สแกนตามสถานี (ตาก)</b> <code class="sm">/scan/[station]</code><br>กล้อง · คิวพร้อมตำแหน่ง · ขั้นต่อไป · F11</div></div><div class="step"><div class="phone"><div class="notch"><i></i></div><div class="bar">สถานี: ตาก<span class="x"></span></div><div class="body"></div><div class="full">
+<div class="ok">✓</div><div style="font-size:22px;font-weight:700">บันทึกแล้ว</div>
+<div>____-03 เสื้อเชิ้ต → <b>ตาก</b> · ราว R-03</div><div class="sm" style="opacity:.75">มีเสียงยืนยัน · กลับกล้องเองใน 1 วิ</div>
+<div style="border:1.5px solid #fff;border-radius:8px;padding:10px 18px;margin-top:12px">สแกนต่อ</div><div class="sm" style="text-decoration:underline;opacity:.75">ย้อนกลับรายการนี้</div></div></div><div class="cap"><span class="id">BO-05</span><b>ผลการสแกน</b> <code class="sm">/scan/[station]</code><br>สำเร็จ = เต็มจอดำ · ไม่สำเร็จ = จอลายขวาง + เหตุผล · F11</div></div><div class="step"><div class="phone"><div class="notch"><i></i></div><div class="bar">สถานี: รีด<span class="x"></span></div><div class="body"></div><div class="full">
+<div class="ok" style="font-size:40px">!</div><div style="font-size:20px;font-weight:700">ข้ามขั้น</div>
+<div>____-05 ยังอยู่ขั้น <b>กำลังซัก</b> · ยังไม่ได้ตาก</div>
+<div style="background:#fff;color:#111;border-radius:8px;padding:8px;width:100%;text-align:left;font-size:12px">เหตุผล (บังคับ)<div style="border:1.5px solid #111;border-radius:6px;height:28px;margin-top:4px"></div></div>
+<div class="flex" style="width:100%"><div style="flex:1;border:1.5px solid #fff;border-radius:8px;padding:9px">ยกเลิก</div><div style="flex:1;background:#fff;color:#111;border-radius:8px;padding:9px;font-weight:700">ยืนยันข้าม</div></div></div></div><div class="cap"><span class="id">BO-06</span><b>สแกนไม่สำเร็จ</b> <code class="sm">/scan/[station]</code><br>ข้ามขั้นต้องใส่เหตุผล · ออฟไลน์ = แจ้งว่าไม่บันทึก · F11</div></div><div class="step"><div class="phone"><div class="notch"><i></i></div><div class="bar">‹ ตรวจแห้ง<span class="x"></span></div><div class="body">
+<div class="tabs"><span class="chip f">น่าจะแห้ง (—)</span><span class="chip">บนราวทั้งหมด</span></div>
+<div class="box" style="padding:8px 10px"><div class="between"><b>ราว R-03</b><span class="sm">3 ชิ้น</span></div><div class="between sm"><span>____-03 เชิ้ต</span><span>95 นาที</span></div><div class="between sm"><span>____-01 สแล็ค</span><span>80 นาที</span></div><div class="between sm"><span>____-02 สูท</span><span>62 นาที</span></div></div><div class="box" style="padding:8px 10px"><div class="between"><b>ราว R-01</b><span class="sm">2 ชิ้น</span></div><div class="between sm"><span>____-04 เชิ้ต</span><span>70 นาที</span></div><div class="between sm"><span>____-06 เชิ้ต</span><span>65 นาที</span></div></div>
+<div class="note">คำนวณจากเวลาเท่านั้น · จับดูทุกครั้ง แล้วสแกนชิ้นที่แห้ง → รอรีด</div></div><div class="foot"><div class="btn p">สแกนชิ้นที่แห้ง</div></div></div><div class="cap"><span class="id">BO-07</span><b>รายการน่าจะแห้ง</b> <code class="sm">/scan/drying</code><br>เรียงจากตากนานสุด · F12</div></div><div class="step"><div class="phone"><div class="notch"><i></i></div><div class="bar">‹ ยอดของฉัน<span class="x">สมชาย</span></div><div class="body">
+<div class="tabs"><span class="chip f">วันนี้</span><span class="chip">งวดนี้</span></div>
+<div class="kpi" style="text-align:center"><span class="sm muted">รวมวันนี้</span><b style="font-size:34px">—</b><span class="sm muted">ชิ้น</span></div>
+<div class="between box"><span>ซัก</span><b>—</b></div><div class="between box"><span>ตาก</span><b>—</b></div>
+<div class="between box"><span>รีด</span><b>—</b></div><div class="between box"><span>เก็บ</span><b>—</b></div>
+<div class="note">นับเมื่อขั้นเสร็จ · ซักนับตอนผ้าเข้าราว</div></div></div><div class="cap"><span class="id">BO-08</span><b>ยอดของฉัน</b> <code class="sm">/scan/me</code><br>แยกขั้น วันนี้ / งวดนี้ · F11 F18</div></div></div></section><section><h2>Customer App (LINE LIFF)</h2><div class="meta">ลูกค้า · มือถือ เปิดในแอป LINE · ไม่มีรหัสผ่าน · 6 จอ</div><div class="row"><div class="step"><div class="phone"><div class="notch"><i></i></div><div class="bar">ลงทะเบียนลูกค้า<span class="x">LINE ✕</span></div><div class="body">
+<div class="flex"><div class="img" style="width:40px;height:40px;border-radius:50%"></div><div class="sm muted">ข้อมูลจากโปรไฟล์ LINE</div></div>
+<div><div class="lbl">ชื่อ</div><div class="in" style="color:#111">ชื่อใน LINE</div></div>
+<div><div class="lbl">เบอร์โทร (ไม่บังคับ)</div><div class="in">08x-xxx-xxxx</div></div>
+<div class="soft sm">ใส่เบอร์ → ส่ง OTP เพื่อเชื่อมกับประวัติเดิมที่ร้าน</div>
+<div class="box sm" style="padding:8px">☐ ยอมรับเงื่อนไขการเก็บข้อมูลส่วนบุคคล <u>อ่าน</u></div>
+<div class="lbl" style="margin-top:6px">ขั้นถัดไป: ใส่ OTP 6 หลัก</div>
+<div class="flex"><div class="in" style="width:34px;text-align:center;padding:6px 0">_</div><div class="in" style="width:34px;text-align:center;padding:6px 0">_</div><div class="in" style="width:34px;text-align:center;padding:6px 0">_</div><div class="in" style="width:34px;text-align:center;padding:6px 0">_</div><div class="in" style="width:34px;text-align:center;padding:6px 0">_</div><div class="in" style="width:34px;text-align:center;padding:6px 0">_</div></div></div><div class="foot"><div class="btn p">ลงทะเบียน</div></div></div><div class="cap"><span class="id">CU-01</span><b>ลงทะเบียน</b> <code class="sm">/register</code><br>ชื่อ · เบอร์ · ยอมรับเงื่อนไข → OTP · F04</div></div><div class="step"><div class="phone"><div class="notch"><i></i></div><div class="bar">ผูก LINE กับบิล<span class="x">LINE ✕</span></div><div class="body">
+<div class="box"><div class="between"><b>บิล ____</b><span class="sm muted">__/__</span></div><div class="sm muted">5 ชิ้น · นัด __/__</div></div>
+<div>เพื่อยืนยันว่าเป็นเจ้าของบิล<br>กรุณาใส่ <b>เบอร์โทร 4 ตัวท้าย</b></div>
+<div class="flex" style="justify-content:center"><div class="in" style="width:44px;text-align:center;font-size:20px;padding:8px 0">_</div><div class="in" style="width:44px;text-align:center;font-size:20px;padding:8px 0">_</div><div class="in" style="width:44px;text-align:center;font-size:20px;padding:8px 0">_</div><div class="in" style="width:44px;text-align:center;font-size:20px;padding:8px 0">_</div></div>
+<div class="note">ผูกแล้วจะได้แจ้งเตือนเมื่อผ้าพร้อม และดูสถานะได้เอง</div></div><div class="foot"><div class="btn p">ยืนยัน</div></div></div><div class="cap"><span class="id">CU-02</span><b>ผูก LINE ผ่านบิล</b> <code class="sm">/link</code><br>เปิดจาก QR บนใบรับ · F05</div></div><div class="step"><div class="phone"><div class="notch"><i></i></div><div class="bar">ศรีบริสุทธิ์ ซักแห้ง<span class="x">บัญชี ›</span></div><div class="body">
+<div class="flex"><div class="img" style="width:36px;height:36px;border-radius:50%"></div><div><b>สวัสดี คุณ ก</b><div class="sm muted">ยังไม่ได้รับ 2 บิล</div></div></div>
+<div class="box"><div class="between"><b>บิล ____</b><span class="chip">กำลังทำ</span></div><div class="sm muted">6 ชิ้น · นัด __/__ · ฿ —</div>
+<div class="line" style="margin-top:8px;background:linear-gradient(90deg,#111 50%,#e6e6e6 50%)"></div><div class="sm" style="margin-top:4px">พร้อมรับ 3/6</div></div>
+<div class="box"><div class="between"><b>บิล ____</b><span class="chip f">พร้อมรับ</span></div><div class="sm muted">4 ชิ้น · นัด __/__ · ฿ —</div>
+<div class="line" style="margin-top:8px;background:#111"></div><div class="sm" style="margin-top:4px">พร้อมรับ 4/4</div></div>
+<div class="soft sm" style="text-align:center">ประวัติบิลที่รับแล้ว ›</div></div></div><div class="cap"><span class="id">CU-03</span><b>บิลของฉัน</b> <code class="sm">/status</code><br>บิลที่ยังไม่รับ · สถานะรวม · F16</div></div><div class="step"><div class="phone"><div class="notch"><i></i></div><div class="bar">‹ บิล ____<span class="x">ใบรับ PDF</span></div><div class="body">
+<div class="box" style="padding:8px 10px"><div class="between"><span class="muted sm">นัดรับ</span><b>__/__/____</b></div><div class="between"><span class="muted sm">ยอดชำระ</span><b>฿ —</b></div></div>
+<div class="lbl">สถานะรายชิ้น</div>
+<div class="between sm"><span>เชิ้ต ชิ้น 1–3</span><span class="chip f">พร้อมรับ</span></div>
+<div class="between sm"><span>สแล็ค ชิ้น 4–5</span><span class="chip">กำลังทำ</span></div>
+<div class="between sm"><span>สูท ชิ้น 6</span><span class="chip d">รับแล้ว (ร้านรับผ้า)</span></div>
+<div class="tl" style="margin-top:6px"><div class="s f"><i></i>รับผ้าแล้ว · __/__</div><div class="s f"><i></i>กำลังทำ</div><div class="s d"><i></i>พร้อมรับ</div></div></div><div class="foot"><div class="btn p">แจ้งมารับผ้า</div></div></div><div class="cap"><span class="id">CU-04</span><b>รายละเอียดบิล</b> <code class="sm">/status/[billId]</code><br>สถานะย่อ 3 ขั้น · ใบรับ PDF · F16</div></div><div class="step"><div class="phone"><div class="notch"><i></i></div><div class="bar">‹ แจ้งมารับผ้า<span class="x"></span></div><div class="body">
+<div class="soft sm">ยังไม่เสร็จ 3 ชิ้น คาดว่าเสร็จ __/__</div>
+<div class="opt on"><span class="rad"></span>รับเฉพาะชิ้นที่พร้อม (3)</div><div class="opt"><span class="rad"></span>รอรับทั้งบิล</div>
+<div><div class="lbl">วันที่</div><div class="in" style="color:#111">วันนี้ __/__ ▾</div></div>
+<div class="lbl">ช่วงเวลา</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><span class="chip d" style="text-align:center">10:00 เต็ม</span><span class="chip" style="text-align:center">10:30</span><span class="chip f" style="text-align:center">11:00</span><span class="chip" style="text-align:center">11:30</span></div>
+<div class="note">ไม่บังคับจอง · ช่วงที่เต็มเลือกไม่ได้</div></div><div class="foot"><div class="btn p">ยืนยัน มารับ 11:00</div></div></div><div class="cap"><span class="id">CU-05</span><b>แจ้งมารับผ้า</b> <code class="sm">/status/[billId]</code><br>เลือกชิ้นและช่วงเวลา · F23</div></div><div class="step"><div class="phone"><div class="notch"><i></i></div><div class="bar">‹ บัญชีของฉัน<span class="x"></span></div><div class="body">
+<div class="box"><div class="lbl">ข้อมูลที่ร้านเก็บ</div><div class="between sm"><span>ชื่อ</span><b>คุณ ก</b></div><div class="between sm"><span>เบอร์</span><b>08x-xxx-1234 ✓</b></div><div class="between sm"><span>ผูก LINE เมื่อ</span><b>__/__/____</b></div><div class="between sm"><span>ยอมรับเงื่อนไข</span><b>เวอร์ชัน __</b></div></div>
+<div class="between box"><span>รับแจ้งเตือนทาง LINE</span><span class="sw"></span></div>
+<div class="btn">ยกเลิกการผูก LINE</div>
+<div class="soft sm">ต้องการลบข้อมูลทั้งหมด → ติดต่อร้าน (โทร / แชท)</div></div></div><div class="cap"><span class="id">CU-06</span><b>บัญชีของฉัน</b> <code class="sm">/account</code><br>PDPA · ยกเลิกการผูก · F22</div></div></div></section></body></html>
