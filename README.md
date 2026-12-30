@@ -9,21 +9,17 @@
 
 ## สถานะปัจจุบัน
 
-| ส่วน                                                                                      | สถานะ                                        |
-| --------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| **ลงทะเบียนลูกค้า** · ค้นหา · เพิ่ม · ผูกบัญชี LINE | ✅ ใช้งานได้                             |
-| CI/CD · 5 job บน PR + 2 job หลัง deploy                                                | ✅ ใช้งานได้                             |
-| ฐานข้อมูล · `Customer` `CustomerLineAccount` `Bill` `CustomerMerge`         | ✅ migrate แล้ว                               |
-| รับผ้าเข้า (W1)                                                                     | ⬜ ยังไม่เริ่ม                         |
-| สแกนตามสเตจ (D3)                                                                   | ⬜ ยังไม่เริ่ม · POC ผ่านแล้ว |
-| แจ้งเตือน LINE · Messaging API                                                      | ⬜ ยังไม่เริ่ม                         |
-| Webhook · `follow` / `unfollow`                                                          | ⬜ **ยังไม่มี และจำเป็น**  |
+> **ธ.ค. 2026 · เริ่มเขียนแอปใหม่ตั้งแต่ศูนย์** · ลบโค้ดแอป (`src/` และ `prisma/`) ออกแล้ว
+> เหลือ CI/CD · ไฟล์ตั้งค่าโปรเจกต์ · เอกสารออกแบบ · โค้ดเดิมกู้คืนได้จาก git history (commit `ac7dbec` คือจุดที่ลบ)
 
-โค้ด POC ทั้งหมดถูกย้ายออกแล้ว กู้คืนได้ด้วย
-
-```bash
-git checkout poc-complete -- src/app/poc
-```
+| ส่วน | สถานะ |
+| --- | --- |
+| แบบระบบ · ฟีเจอร์ F01–F23 · ตาราง · หน้าจอ | ✅ [docs/spec/SYSTEM-SPEC.md](docs/spec/SYSTEM-SPEC.md) |
+| BPMN As-Is / To-Be (P1–P7) | ✅ [docs/bpmn/v3/](docs/bpmn/v3/) |
+| Wireframe ครบ 35 หน้าจอ | ✅ [docs/wireframes/](docs/wireframes/) · brief สำหรับออกแบบ [DESIGN.md](DESIGN.md) |
+| UX/UI จริง (Figma · shadcn/ui) | 🟨 กำลังออกแบบ |
+| CI/CD · 5 job บน PR + 2 job หลัง deploy | ✅ ไฟล์อยู่ครบ · ❗ pr.yml จะแดงจนกว่าจะมีโค้ดแอป |
+| โค้ดแอป · ฐานข้อมูล | ⬜ ยังไม่เริ่ม (เริ่มใหม่) |
 
 ---
 
@@ -233,17 +229,22 @@ feature/<ชื่อ>
 | ไฟล์                                                          | เนื้อหา                                                                                               |
 | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | **[docs/spec/SYSTEM-SPEC.md](docs/spec/SYSTEM-SPEC.md)**     | **แบบระบบทั้งหมดสำหรับพัฒนา** · ฟีเจอร์ ตาราง API หน้าจอ · ยึดไฟล์นี้เมื่อขัดกับเอกสารอื่น · agent อ่าน [AGENTS.md](AGENTS.md) |
-| **[docs/CODE-WALKTHROUGH.md](docs/CODE-WALKTHROUGH.md)**     | อธิบายทุกไฟล์ทีละบรรทัด · **เริ่มอ่านที่นี่**                   |
+| **[DESIGN.md](DESIGN.md)**                                         | **brief สำหรับออกแบบ UX/UI** · ผู้ใช้ 3 แอป · design system · คำเรียกสถานะ · รายการ 35 หน้าจอ · ข้อจำกัด |
+| **[docs/wireframes/](docs/wireframes/)**                           | wireframe ขาวดำครบทุกหน้า (`all-pages`) · หน้ารับผ้าเข้าแบบฟอร์ม (`intake-form`) |
+| [docs/bpmn/v3/viewer.html](docs/bpmn/v3/viewer.html)               | BPMN P0–P7 As-Is / To-Be · แบบนำเสนอและแบบละเอียด |
+| [docs/spec/FEATURE-PAINPOINT.md](docs/spec/FEATURE-PAINPOINT.md)   | ฟีเจอร์แต่ละตัวแก้ pain point ข้อไหน |
+| [docs/spec/system-design.html](docs/spec/system-design.html)       | แบบระบบแบบเว็บ · มีแท็บ ADR |
+| [docs/CODE-WALKTHROUGH.md](docs/CODE-WALKTHROUGH.md)               | อธิบายโค้ดชุดเดิม (ลบไปแล้ว) · ใช้อ้างอิงแนวทาง |
 | **[docs/NEXTJS.md](docs/NEXTJS.md)**                               | Next.js ทำงานยังไง · อธิบายคู่กับไฟล์จริง · เดินตาม 1 คำสั่งจากปุ่มถึงฐานข้อมูล |
 | **[docs/LINE.md](docs/LINE.md)**                                   | LINE คุยกับเว็บเราทางไหนบ้าง · 7 แผนภาพ · อ้างไฟล์จริง · บอกว่าอะไรสร้างแล้วอะไรยัง |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)                       | เปรียบเทียบ 3 แนวทาง · กฎการ import · ทำไมโครงสร้างเป็นแบบนี้ |
 | [docs/CI.md](docs/CI.md)                                           | pipeline · branch protection · Vercel                                                                      |
 | [docs/ERD.md](docs/ERD.md)                                         | ERD ของตารางที่มีจริง · **generate จาก schema ห้ามแก้มือ**              |
 | [docs/ERD-TARGET.md](docs/ERD-TARGET.md)                           | ERD เป้าหมายรุ่นเก่า · ถูกแทนด้วย docs/spec/SYSTEM-SPEC.md ข้อ 6 |
-| [docs/bpmn/](docs/bpmn/)                                           | BPMN 2.0 ทั้ง 6 workflow · As-Is และ To-Be                                                           |
+| [docs/bpmn/](docs/bpmn/)                                           | BPMN รุ่นเก่า (W1–W6) · ถูกแทนด้วย docs/bpmn/v3 |
 | [docs/bpmn/PAIN-POINT-MAP.md](docs/bpmn/PAIN-POINT-MAP.md)         | เชื่อม As-Is → pain point → To-Be                                                                    |
 | [design/design-system.html](design/design-system.html)             | สี · ตัวอักษร · component · หลักฐาน WCAG                                                 |
-| [design/screens.html](design/screens.html)                         | 16 หน้าจอ ครบทั้ง 13 use case                                                                   |
+| [design/screens.html](design/screens.html)                         | หน้าจอรุ่นเก่า · ถูกแทนด้วย docs/wireframes |
 | [design/screen-flow.html](design/screen-flow.html)                 | ผังการไปมาของแต่ละแอป                                                                   |
 | [design/wireframe-w1-intake.html](design/wireframe-w1-intake.html) | wireframe ขาวดำของหน้ารับผ้าเข้า                                                       |
 
